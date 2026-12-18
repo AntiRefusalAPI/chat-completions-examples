@@ -4,6 +4,22 @@
 
 Anti-Refusal運営者による、個人開発者向けのChat Completions接続例です。前払いの有料テストは登録5人まで。ご本人の副業・受託開発にも使えます。納品物にキーを含めたり、顧客があなたの残高で回答を生成できる仕組みを提供したりしないでください。Responses APIには対応していません。
 
+## 料金を比べて接続設定を作る
+
+**入力10万・出力1,000トークンで、初回は$0.007870です。** 初めて送る入力も100万トークンで$0.075。キャッシュの割引があるプランと比べるときは、再利用する量を変えて試せます。
+
+| 無料ツール | APIキーなしで試せること |
+|---|---|
+| [LLM API料金比較](https://antirefusal.com/compare) | 比較先の単価を入力し、初回と再利用時の差額、比較先の方が安くなる条件を確認できます。 |
+| [OpenCodeの料金計算](https://antirefusal.com/opencode-cost) | 1ターンで発生した複数の呼び出しや再送を、1件ずつ端数処理して合計します。 |
+| [クライアント設定の生成](https://antirefusal.com/client-config) | クライアントとモデルを選んで設定をコピーします。キーは自分の利用環境で設定します。 |
+
+**オフラインで使う場合**は、[HTMLファイル](https://github.com/AntiRefusalAPI/chat-completions-examples/raw/refs/heads/main/anti-refusal-tools.html)を保存し、ブラウザで開いてください。3つのツールが日本語、英語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語で使えます。計算と設定生成に通信、登録、インストールは不要です。資料のリンクを開くときはインターネット接続が必要です。
+
+比較先の初期値は架空のプランです。出力を1,000トークンに固定し、入力10万トークンのうち31,625トークンを再利用すると同額、31,626トークンからは比較先が安くなります。[計算方法](https://antirefusal.com/guides/cache-break-even)・[技術記事30本](https://antirefusal.com/guides)
+
+OpenCode、Cline、Aider、Continue、Goose、Kilo Codeはコマンドライン版を、Cherry Studio、Open WebUI、LibreChat、AnythingLLMは接続部分を模擬APIで検証しました。[確認した版・範囲と計算例（英語）](CLIENTS.md)
+
 ## まず通信なしで金額を計算
 
 ```sh

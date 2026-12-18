@@ -4,6 +4,22 @@
 
 We operate Anti-Refusal, a prepaid Chat Completions API for individual developers, including freelancers. Only you may use your API credit. Never distribute a key with an app or let customers generate responses using your credit. The pilot is limited to five accounts. The Responses API is not supported.
 
+## Compare costs and generate settings
+
+**100,000 input tokens + 1,000 output tokens cost $0.007870 on the first request.** Anti-Refusal charges $0.075 per million input tokens, even with zero cache hits. See how a different plan changes the total:
+
+| Free tool | Try it without an API key |
+|---|---|
+| [LLM API cost comparison](https://antirefusal.com/en/compare) | Enter your own rates. Compare the first call with a reused prompt and find where the other plan costs less. |
+| [OpenCode cost calculator](https://antirefusal.com/en/opencode-cost) | Add the calls in a turn, including retries. Check per-request rounding before summing. |
+| [Client config generator](https://antirefusal.com/en/client-config) | Choose a model and a client. Copy the settings and keep the key in your own environment. |
+
+**Offline:** [Download the single HTML file](https://github.com/AntiRefusalAPI/chat-completions-examples/raw/refs/heads/main/anti-refusal-tools.html) and open it in a modern browser. All three tools run locally. Links to documentation open online. No installation, account or API key is needed to use the tools. Language options: English, 日本語, 简体中文, 繁體中文, 한국어, Español, Português.
+
+The comparison starts with a fictional plan. At the example rates, 31,625 reused tokens bring it level with our price. At 31,626 it costs less. [Check the math](https://antirefusal.com/en/guides/cache-break-even) or [browse 30 guides](https://antirefusal.com/en/guides).
+
+Settings cover OpenCode, Cline, Aider, Continue, Goose, Kilo Code, Cherry Studio, Open WebUI, LibreChat and AnythingLLM. We checked six command-line clients and four connection components against a mock API. [Tested versions, scope and examples](CLIENTS.md).
+
 ## Check the cost offline
 
 ```sh
