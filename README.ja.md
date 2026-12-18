@@ -14,7 +14,7 @@ Anti-Refusal運営者による、個人開発者向けのChat Completions接続�
 | [OpenCodeの料金計算](https://antirefusal.com/opencode-cost) | 1ターンで発生した複数の呼び出しや再送を、1件ずつ端数処理して合計します。 |
 | [クライアント設定の生成](https://antirefusal.com/client-config) | クライアントとモデルを選んで設定をコピーします。キーは自分の利用環境で設定します。 |
 
-**オフラインで使う場合**は、[HTMLファイル](https://github.com/AntiRefusalAPI/chat-completions-examples/raw/refs/heads/main/anti-refusal-tools.html)を保存し、ブラウザで開いてください。3つのツールが日本語、英語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語で使えます。計算と設定生成に通信、登録、インストールは不要です。資料のリンクを開くときはインターネット接続が必要です。
+**オフラインで使う場合**は、[HTMLファイル](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.18/anti-refusal-tools.html)を保存し、ブラウザで開いてください。3つのツールが日本語、英語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語で使えます。計算と設定生成に通信、登録、インストールは不要です。資料のリンクを開くときはインターネット接続が必要です。
 
 比較先の初期値は架空のプランです。出力を1,000トークンに固定し、入力10万トークンのうち31,625トークンを再利用すると同額、31,626トークンからは比較先が安くなります。[計算方法](https://antirefusal.com/guides/cache-break-even)・[技術記事30本](https://antirefusal.com/guides)
 
