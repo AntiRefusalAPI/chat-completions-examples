@@ -1,6 +1,6 @@
 # Anti-Refusal API 接続サンプル
 
-[English](README.md) · [料金・対象地域・受付状況](https://antirefusal.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=pilot&utm_content=readme-ja)
+[English](README.md) · [料金・利用条件](https://antirefusal.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=pilot&utm_content=readme-ja) · [新規登録・チャージの受付状況](https://antirefusal.com/status)
 
 毎朝、手つかずの朝食が配膳用エレベーターで戻ってくる。伝票には九号室。エイダのホテルには八号室までしかない。食堂の伝票を調べる？　それとも次の注文の電話に耳を澄ます？
 
@@ -8,7 +8,80 @@
 
 ## APIを使う方へ
 
-Anti-Refusal運営者による、個人開発者向けのChat Completions接続例です。料金は前払いです。ご本人の副業・受託開発にも使えます。納品物にキーを含めたり、顧客があなたの残高で回答を生成できる仕組みを提供したりしないでください。Responses APIには対応していません。
+使うアプリと DeepSeek V4.1 Flash 1214 のモデルを選びます。設定の確認とコピーは無料で、登録もAPIキーも不要です。APIにメッセージを送ると、前払い残高から利用料が引かれます。
+
+| アプリ | 通常版の設定 | 無検閲版の設定 |
+|---|---|---|
+| OpenCode V2 | [通常版](https://antirefusal.com/client-config?client=opencode&model=original) | [無検閲版](https://antirefusal.com/client-config?client=opencode) |
+| Cline | [通常版](https://antirefusal.com/client-config?client=cline&model=original) | [無検閲版](https://antirefusal.com/client-config?client=cline) |
+
+**初回チャージは$5から。** 選んだ金額がそのまま残高に加わり、反映から150日間使えます。自動チャージはありません。
+
+どちらのモデルも100万トークンあたり、初めて送る入力とキャッシュ入力は **$0.075**、推論を含む出力は **$0.37** です。例えば、初回に入力1万・出力100トークンを使った場合、1件の利用料は端数処理後で **$0.000788** です。
+
+全利用者の累計入金が **$1,000** に達すると、新規登録とチャージを一時停止します。返金した分も累計に含めます。購入済みの残高は引き続き使えます。登録・チャージの前に受付状況をご確認ください。
+
+[料金・利用制限](https://antirefusal.com/pricing#limits)と受付条件は2026-12-19時点のものです。
+
+## 短いメッセージで接続を試す
+
+1. [年齢と対象地域](https://antirefusal.com/pricing#regions)を確認します。個人開発者向けで、ご本人の副業・受託開発にも使えます。納品物にキーを含めたり、顧客があなたの残高で回答を生成できる仕組みを提供したりしないでください。
+2. [登録・ログイン画面](https://api.antirefusal.com/pay/?lang=ja)でアカウントを作成し、メールアドレスを確認して「チャージ」を選びます。残高への反映を確認したら「APIキー・接続」でキーを発行します。
+3. 空のフォルダーで、**選んだアプリとモデルの手順だけ**を試します。個人情報や秘密情報は送らないでください。通常版は毎回提携先で処理され、会話が保存される場合があります。
+
+### OpenCode V2（コマンドライン版）
+
+上の表で選んだOpenCode用の設定を `opencode.json` として保存します。両モデルを使う場合は[2モデル用の設定例](opencode.example.json)を同じ名前で保存します。既存の設定には `providers.antirefusal` だけを追加します。
+
+手元の秘密情報管理ツールで環境変数 `ANTI_REFUSAL_API_KEY` にキーを設定し、プロジェクトのフォルダーで**設定したモデルのコマンドだけ**を実行します。
+
+**通常版**
+
+```sh
+opencode --standalone run --title "API check" --model antirefusal/deepseek-v4.1-flash-1214 "Reply with OK."
+```
+
+**無検閲版**
+
+```sh
+opencode --standalone run --title "API check" --model antirefusal/deepseek-v4.1-flash-uncensored "Reply with OK."
+```
+
+[OpenCodeの接続手順（無検閲版の例）](https://antirefusal.com/guides/opencode)
+
+### Cline
+
+Clineで **OpenAI Compatible** を選び、**Base URL** に `https://api.antirefusal.com/v1` を入力します。キーはClineのAPIキー欄だけに設定してください。**Model ID** には選んだモデルの値を入力します。
+
+- 通常版：`deepseek-v4.1-flash-1214`
+- 無検閲版：`deepseek-v4.1-flash-uncensored`
+
+自動承認をオフにし、新しいタスクで「OKとだけ答えて」と送ります。[Clineの接続手順（無検閲版の例）](https://antirefusal.com/guides/cline)
+
+### 実際の利用料を確認する
+
+返答を受け取ったら「利用履歴」の「最近の API 利用」で、モデル・トークン数・利用料を確認します。1回の指示でも複数の有料リクエストが発生することがあります。会話履歴やツールの結果も入力に含まれる場合があります。
+
+## HTTPで有料リクエストを1件だけ送る場合
+
+サンプルはOpenAI互換のChat Completionsを使います。Responses APIには対応していません。アプリの設定にかかわらず、初期値は無検閲版です。通常版を試す場合は実行前に `model` を `deepseek-v4.1-flash-1214` に変更します。手元の秘密情報管理ツールで環境変数 `ANTI_REFUSAL_API_KEY` にキーを設定し、このリポジトリの例から1つ選んで実行します。
+
+```sh
+python chat.py
+```
+
+ほかに、fetch内蔵のNode.jsなら `node chat.mjs`、bashとcurlなら `bash chat.sh`。PythonとJavaScriptは返答と利用量、curlはJSON全体を表示します。切断後は再送前に利用履歴、402なら `error.required_usd`、429なら `error.code` を確認します。キーやエラー全文、通信記録は公開しないでください。
+
+## モデルを選ぶ
+
+DeepSeek V4.1 Flash 1214の2モデルを同じキー・単価で使えます。HTTPのサンプルは無検閲版に1回送ります。通常版を試す場合は、実行前に `model` の値だけを変更してください。
+
+| モデル | `model` | 会話の扱い |
+|---|---|---|
+| 無検閲版（Abliterated） | `deepseek-v4.1-flash-uncensored` | Refuselessは混雑時に提携先でも処理します。いずれも会話を保存しない方針です |
+| 通常版 | `deepseek-v4.1-flash-1214` | 毎回提携先が処理し、会話を保存する場合があります |
+
+無検閲版は拒否を減らす調整がされていますが、応答が止まる場合もあります。版の固定は未確認です。どちらでも個人情報や秘密情報は送らないでください。[処理先と保存条件](https://antirefusal.com/pricing#faq)を確認できます。
 
 ## 料金を比べて接続設定を作る
 
@@ -28,37 +101,12 @@ Anti-Refusal運営者による、個人開発者向けのChat Completions接続�
 
 OpenCode、Cline、Aider、Continue、Goose、Kilo Codeはコマンドライン版を、Cherry Studio、Open WebUI、LibreChat、AnythingLLMは接続部分を模擬APIで検証しました。[確認した版・範囲と計算例（英語）](CLIENTS.md)
 
-## まず通信なしで金額を計算
+## 通信なしで金額を計算
 
 ```sh
 python cost.py 10000 100 --cached 9000
 ```
 
 初めて送る入力も100万トークンで **$0.075**、出力は100万で **$0.37**。上の試算は端数処理後で$0.000788です。第1引数はキャッシュを含む入力合計、第2引数は推論を含む出力です。キャッシュ分も同じ入力単価で、もう一度足す必要はありません。通信や文脈長・残高の判定は行いません。複数件は1件ずつ計算してから合計します。
-
-## モデルを選ぶ
-
-DeepSeek V4.1 Flash 1214の2モデルを同じキー・単価で使えます。HTTPのサンプルは無検閲版に1回送ります。通常版を試す場合は、実行前に `model` の値だけを変更してください。
-
-| モデル | `model` | 会話の扱い |
-|---|---|---|
-| 無検閲版（Abliterated） | `deepseek-v4.1-flash-uncensored` | Refuselessは混雑時に提携先でも処理します。いずれも会話を保存しない方針です |
-| 通常版 | `deepseek-v4.1-flash-1214` | 毎回提携先が処理し、会話を保存する場合があります |
-
-無検閲版は拒否を減らす調整がされていますが、応答が止まる場合もあります。版の固定は未確認です。どちらでも個人情報や秘密情報は送らないでください。[処理先と保存条件](https://antirefusal.com/pricing#faq)を確認できます。
-
-## 有料で1回接続する
-
-空き状況と利用条件を確認し、登録・メール確認後に$5からチャージします。購入分ごとに150日間有効です。アプリ用に発行したキーを秘密情報管理ツールで環境変数 `ANTI_REFUSAL_API_KEY` に設定してください。実行ごとに利用料が発生し得るため、次から1つ選びます。
-
-```sh
-python chat.py
-```
-
-ほかに、fetch内蔵のNode.jsなら `node chat.mjs`、bashとcurlなら `bash chat.sh`。PythonとJavaScriptは返答と利用量、curlはJSON全体を表示します。切断後は再送前に利用履歴、402なら `error.required_usd`、429なら `error.code` を確認します。キーやエラー全文、通信記録は公開しないでください。
-
-## OpenCode V2
-
-空のプロジェクト直下に[設定例](opencode.example.json)を `opencode.json` として保存します。既存の設定には `providers.antirefusal` の項目だけを追加します。上記環境変数を設定した状態で、`/models` から無検閲版 `antirefusal/deepseek-v4.1-flash-uncensored` または通常版 `antirefusal/deepseek-v4.1-flash-1214` を選び、新規の会話で「OKとだけ答えて」と送ります。履歴やツールの出力も入力に含まれることがあります。
 
 2026-12-18、手元の模擬応答でサンプルを確認。OpenCode 2.6.1では接続先だけを模擬サーバーに変更し、ストリーミングで返答を受信しました。出典：[料金と接続方法](https://antirefusal.com/pricing#connect)・[モデル](https://antirefusal.com/)・OpenCode [プロバイダー](https://opencode.ai/docs/providers)・[設定](https://opencode.ai/docs/config)（同日確認）。
