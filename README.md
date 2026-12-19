@@ -2,7 +2,13 @@
 
 [日本語](README.ja.md) · [Rates, eligibility and availability](https://antirefusal.com/en/pricing?utm_source=github&utm_medium=referral&utm_campaign=pilot&utm_content=readme-en)
 
-We operate Anti-Refusal, a prepaid Chat Completions API for individual developers, including freelancers. Only you may use your API credit. Never distribute a key with an app or let customers generate responses using your credit. The pilot is limited to five accounts. The Responses API is not supported.
+An untouched breakfast comes back down the service lift every morning. The order slip says room nine. Ada’s hotel only goes up to eight. Do you check the dining room receipts or listen in on the next order?
+
+**[Choose a reply](https://antirefusal.com/en/roleplay)** in four short scenes with Ada, Nina, Maura and Ivo. These are scripted stories with no live model calls. No API key, chat history or personal details needed. [Get all 12 character cards and the comparison sheet](roleplay/README.md).
+
+## Use the API
+
+We operate Anti-Refusal, a prepaid Chat Completions API for individual developers, including freelancers. Only you may use your API credit. Never distribute a key with an app or let customers generate responses using your credit. The Responses API is not supported.
 
 ## Compare costs and generate settings
 
@@ -15,6 +21,8 @@ We operate Anti-Refusal, a prepaid Chat Completions API for individual developer
 | [Client config generator](https://antirefusal.com/en/client-config) | Choose a model and a client. Copy the settings and keep the key in your own environment. |
 
 **Offline:** [Download the single HTML file](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.18/anti-refusal-tools.html) and open it in a modern browser. All three tools run locally. Links to documentation open online. No installation, account or API key is needed to use the tools. Language options: English, 日本語, 简体中文, 繁體中文, 한국어, Español, Português.
+
+> The signup limit shown in the v2026.12.18 download is obsolete. We removed the account cap on December 19, 2026. [Check current availability and payment terms](https://antirefusal.com/en/pricing).
 
 The comparison starts with a fictional plan. At the example rates, 31,625 reused tokens bring it level with our price. At 31,626 it costs less. [Check the math](https://antirefusal.com/en/guides/cache-break-even) or [browse 30 guides](https://antirefusal.com/en/guides).
 

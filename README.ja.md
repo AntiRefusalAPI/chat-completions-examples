@@ -2,7 +2,13 @@
 
 [English](README.md) · [料金・対象地域・受付状況](https://antirefusal.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=pilot&utm_content=readme-ja)
 
-Anti-Refusal運営者による、個人開発者向けのChat Completions接続例です。前払いの有料テストは登録5人まで。ご本人の副業・受託開発にも使えます。納品物にキーを含めたり、顧客があなたの残高で回答を生成できる仕組みを提供したりしないでください。Responses APIには対応していません。
+毎朝、手つかずの朝食が配膳用エレベーターで戻ってくる。伝票には九号室。エイダのホテルには八号室までしかない。食堂の伝票を調べる？　それとも次の注文の電話に耳を澄ます？
+
+**[四つの短い物語で返事を選ぶ](https://antirefusal.com/roleplay)**。相手はエイダ、ニナ、モーラ、イヴォ。会話はあらかじめ書いた創作で、モデルによる生成はありません。APIキーや会話履歴、個人情報の入力は不要です。[全12作のキャラクターカードと比較シート](roleplay/README.ja.md)
+
+## APIを使う方へ
+
+Anti-Refusal運営者による、個人開発者向けのChat Completions接続例です。料金は前払いです。ご本人の副業・受託開発にも使えます。納品物にキーを含めたり、顧客があなたの残高で回答を生成できる仕組みを提供したりしないでください。Responses APIには対応していません。
 
 ## 料金を比べて接続設定を作る
 
@@ -15,6 +21,8 @@ Anti-Refusal運営者による、個人開発者向けのChat Completions接続�
 | [クライアント設定の生成](https://antirefusal.com/client-config) | クライアントとモデルを選んで設定をコピーします。キーは自分の利用環境で設定します。 |
 
 **オフラインで使う場合**は、[HTMLファイル](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.18/anti-refusal-tools.html)を保存し、ブラウザで開いてください。3つのツールが日本語、英語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語で使えます。計算と設定生成に通信、登録、インストールは不要です。資料のリンクを開くときはインターネット接続が必要です。
+
+> 添付版（v2026.12.18）に表示される登録人数の上限は旧情報です。2026年12月19日に人数制限を撤廃しました。[現在の受付状況と支払い条件](https://antirefusal.com/pricing)をご確認ください。
 
 比較先の初期値は架空のプランです。出力を1,000トークンに固定し、入力10万トークンのうち31,625トークンを再利用すると同額、31,626トークンからは比較先が安くなります。[計算方法](https://antirefusal.com/guides/cache-break-even)・[技術記事30本](https://antirefusal.com/guides)
 
