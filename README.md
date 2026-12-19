@@ -1,27 +1,27 @@
-# Anti-Refusal API examples
+# Anti-Refusal API examples for DeepSeek V4.1 Flash 1214
 
 [日本語](README.ja.md) · [Pricing and eligibility](https://antirefusal.com/en/pricing?utm_source=github&utm_medium=referral&utm_campaign=pilot&utm_content=readme-en) · [Registration and top-up status](https://antirefusal.com/en/status)
 
-An untouched breakfast comes back down the service lift every morning. The order slip says room nine. Ada’s hotel only goes up to eight. Do you check the dining room receipts or listen in on the next order?
+**$0.075 per million input tokens, even on your first request.** Cached input costs the same. Output costs **$0.37 per million tokens**, including reasoning.
 
-**[Choose a reply](https://antirefusal.com/en/roleplay)** in four short scenes with Ada, Nina, Maura and Ivo. These are scripted stories with no live model calls. No API key, chat history or personal details needed. [Get all 12 character cards and the comparison sheet](roleplay/README.md).
+Anti-Refusal offers two [DeepSeek V4.1 Flash 1214 models](https://antirefusal.com/en/models/deepseek-v4-1-flash) through OpenAI-compatible Chat Completions. If you’re looking for an uncensored API, choose **Abliterated**. It’s tuned for fewer refusals, but requests can still be declined. **Original** uses the same key and rates. Version pinning is unconfirmed.
 
-## Use the API
+**Prepaid from $5.** Each top-up is valid for 150 days. No automatic top-ups. [Model IDs and rates (JSON)](https://antirefusal.com/models.json)
 
-Choose a client and a DeepSeek V4.1 Flash 1214 model. You can preview and copy the settings for free, without an account or API key. Sending a prompt to the API uses prepaid credit.
+## Connect OpenCode or Cline
+
+Preview and copy a configuration for free. Sending a prompt uses prepaid credit.
 
 | Client | Original settings | Abliterated settings |
 |---|---|---|
 | OpenCode V2 | [Original](https://antirefusal.com/en/client-config?client=opencode&model=original) | [Abliterated](https://antirefusal.com/en/client-config?client=opencode) |
 | Cline | [Original](https://antirefusal.com/en/client-config?client=cline&model=original) | [Abliterated](https://antirefusal.com/en/client-config?client=cline) |
 
-**The minimum top-up is $5.** The full amount goes toward API usage and is valid for 150 days from the time it’s added. There’s no automatic top-up.
-
-Both models cost **$0.075 per million input tokens** from the first request, including cached input, and **$0.37 per million output tokens**, including reasoning. For example, one request with 10,000 fresh input tokens and 100 output tokens costs **$0.000788** after rounding.
+One request with 10,000 fresh input tokens and 100 output tokens costs **$0.000788** after rounding.
 
 We pause new registrations and top-ups when total top-ups across all accounts reach **$1,000**. Refunded amounts still count toward that total. You can keep using existing credit. Check availability before registering or adding credit.
 
-[Rates and usage limits](https://antirefusal.com/en/pricing#limits) and registration policy as of 2026-12-19.
+[Rates and usage limits](https://antirefusal.com/en/pricing#limits) and registration policy as of 2026-12-20.
 
 ## Try a short prompt
 
@@ -108,3 +108,7 @@ python cost.py 10000 100 --cached 9000
 At **$0.075 per million standard input tokens** and **$0.37 per million output tokens**, this example comes to $0.000788 after rounding. Cached tokens are already part of the first argument and cost the same as fresh input. Include reasoning in output. The calculator does not check whether a request fits the model or your balance. For a session, calculate each request separately before adding charges.
 
 Verified on 2026-12-18 with simulated replies, including OpenCode 2.6.1 streaming to a local test endpoint. Sources: [rates and setup](https://antirefusal.com/en/pricing#connect), [model](https://antirefusal.com/en/), OpenCode [providers](https://opencode.ai/docs/providers) and [config](https://opencode.ai/docs/config).
+
+## Free examples for chat apps
+
+[Four scripted scenes](https://antirefusal.com/en/roleplay) · [12 character cards and a comparison sheet](roleplay/README.md)

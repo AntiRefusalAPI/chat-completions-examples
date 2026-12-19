@@ -1,27 +1,27 @@
-# Anti-Refusal API 接続サンプル
+# Anti-Refusal API 接続例：DeepSeek V4.1 Flash 1214
 
 [English](README.md) · [料金・利用条件](https://antirefusal.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=pilot&utm_content=readme-ja) · [新規登録・チャージの受付状況](https://antirefusal.com/status)
 
-毎朝、手つかずの朝食が配膳用エレベーターで戻ってくる。伝票には九号室。エイダのホテルには八号室までしかない。食堂の伝票を調べる？　それとも次の注文の電話に耳を澄ます？
+**初めて送る入力も100万トークンで$0.075です。** キャッシュ入力も同額で、推論を含む出力は**100万トークンで$0.37**です。
 
-**[四つの短い物語で返事を選ぶ](https://antirefusal.com/roleplay)**。相手はエイダ、ニナ、モーラ、イヴォ。会話はあらかじめ書いた創作で、モデルによる生成はありません。APIキーや会話履歴、個人情報の入力は不要です。[全12作のキャラクターカードと比較シート](roleplay/README.ja.md)
+Anti-Refusalは、[DeepSeek V4.1 Flash 1214の2モデル](https://antirefusal.com/models/deepseek-v4-1-flash)をOpenAI互換のChat Completionsで提供しています。無検閲APIを探している方は **無検閲版（Abliterated）** を選べます。回答の拒否を減らすよう調整していますが、拒否される場合もあります。**通常版**も同じキーと単価で使えます。配信される版の固定は未確認です。
 
-## APIを使う方へ
+**チャージは$5から。** 入金ごとに反映から150日間使えます。自動チャージはありません。[モデルIDと単価（JSON）](https://antirefusal.com/models.json)
 
-使うアプリと DeepSeek V4.1 Flash 1214 のモデルを選びます。設定の確認とコピーは無料で、登録もAPIキーも不要です。APIにメッセージを送ると、前払い残高から利用料が引かれます。
+## OpenCode・Clineの接続設定
+
+設定の確認とコピーは無料です。APIにメッセージを送ると、前払い残高から利用料が引かれます。
 
 | アプリ | 通常版の設定 | 無検閲版の設定 |
 |---|---|---|
 | OpenCode V2 | [通常版](https://antirefusal.com/client-config?client=opencode&model=original) | [無検閲版](https://antirefusal.com/client-config?client=opencode) |
 | Cline | [通常版](https://antirefusal.com/client-config?client=cline&model=original) | [無検閲版](https://antirefusal.com/client-config?client=cline) |
 
-**初回チャージは$5から。** 選んだ金額がそのまま残高に加わり、反映から150日間使えます。自動チャージはありません。
-
-どちらのモデルも100万トークンあたり、初めて送る入力とキャッシュ入力は **$0.075**、推論を含む出力は **$0.37** です。例えば、初回に入力1万・出力100トークンを使った場合、1件の利用料は端数処理後で **$0.000788** です。
+初回に入力1万・出力100トークンを使った場合、1件の利用料は端数処理後で **$0.000788** です。
 
 全利用者の累計入金が **$1,000** に達すると、新規登録とチャージを一時停止します。返金した分も累計に含めます。購入済みの残高は引き続き使えます。登録・チャージの前に受付状況をご確認ください。
 
-[料金・利用制限](https://antirefusal.com/pricing#limits)と受付条件は2026-12-19時点のものです。
+[料金・利用制限](https://antirefusal.com/pricing#limits)と受付条件は2026-12-20時点のものです。
 
 ## 短いメッセージで接続を試す
 
@@ -110,3 +110,7 @@ python cost.py 10000 100 --cached 9000
 初めて送る入力も100万トークンで **$0.075**、出力は100万で **$0.37**。上の試算は端数処理後で$0.000788です。第1引数はキャッシュを含む入力合計、第2引数は推論を含む出力です。キャッシュ分も同じ入力単価で、もう一度足す必要はありません。通信や文脈長・残高の判定は行いません。複数件は1件ずつ計算してから合計します。
 
 2026-12-18、手元の模擬応答でサンプルを確認。OpenCode 2.6.1では接続先だけを模擬サーバーに変更し、ストリーミングで返答を受信しました。出典：[料金と接続方法](https://antirefusal.com/pricing#connect)・[モデル](https://antirefusal.com/)・OpenCode [プロバイダー](https://opencode.ai/docs/providers)・[設定](https://opencode.ai/docs/config)（同日確認）。
+
+## 会話アプリ用の無料サンプル
+
+[会話劇4作品](https://antirefusal.com/roleplay)・[キャラクターカード12枚と比較シート](roleplay/README.ja.md)
