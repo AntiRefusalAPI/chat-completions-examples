@@ -93,7 +93,9 @@ DeepSeek V4.1 Flash 1214の2モデルを同じキー・単価で使えます。H
 | [OpenCodeの料金計算](https://antirefusal.com/opencode-cost) | 1ターンで発生した複数の呼び出しや再送を、1件ずつ端数処理して合計します。 |
 | [クライアント設定の生成](https://antirefusal.com/client-config) | クライアントとモデルを選んで設定をコピーします。キーは自分の利用環境で設定します。 |
 
-**オフラインで使う場合**は、[HTMLファイル](anti-refusal-tools.html)を選び、GitHubの「Download raw file」で保存してブラウザで開いてください。3つのツールが日本語、英語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語で使えます。計算と設定生成に通信、登録、インストールは不要です。資料のリンクを開くときはインターネット接続が必要です。
+**オフラインで使う場合**は、[HTMLファイル](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.20/anti-refusal-tools.html)を保存し、ブラウザで開いてください。3つのツールが日本語、英語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語で使えます。計算と設定生成に通信、登録、インストールは不要です。資料のリンクを開くときはインターネット接続が必要です。
+
+[コード例と料金を試せるデモ](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.20/try.html)もオフラインで動きます。収録した回答は説明用の例です。実際のAPIには接続しません。
 
 > 旧版（v2026.12.18）の登録人数の上限は撤廃済みです。配布ファイルは自動更新されません。[現在の受付状況と支払い条件](https://antirefusal.com/pricing)をご確認ください。
 

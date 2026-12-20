@@ -91,7 +91,9 @@ The Abliterated model is tuned for fewer refusals. Requests may still be decline
 | [OpenCode cost calculator](https://antirefusal.com/en/opencode-cost) | Add the calls in a turn, including retries. Check per-request rounding before summing. |
 | [Client config generator](https://antirefusal.com/en/client-config) | Choose a model and a client. Copy the settings and keep the key in your own environment. |
 
-**Offline:** [Select the HTML file](anti-refusal-tools.html), choose **Download raw file** on GitHub, then open it in a browser. All three tools run locally. Links to documentation open online. No installation, account or API key is needed to use the tools. Language options: English, 日本語, 简体中文, 繁體中文, 한국어, Español, Português.
+**Offline:** [Download the single HTML file](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.20/anti-refusal-tools.html) and open it in a modern browser. All three tools run locally. Links to documentation open online. No installation, account or API key is needed to use the tools. Language options: English, 日本語, 简体中文, 繁體中文, 한국어, Español, Português.
+
+[Download the code and cost demo](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.20/try.html) to compare sample answers offline. The examples are scripted. The demo makes no API calls.
 
 > The signup cap in v2026.12.18 has been removed. Downloads do not update automatically. [Check current availability and payment terms](https://antirefusal.com/en/pricing).
 
