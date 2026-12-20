@@ -76,8 +76,8 @@ Both DeepSeek V4.1 Flash 1214 models use the same API key and rates. Each HTTP e
 
 | Model | `model` | Conversation handling |
 |---|---|---|
-| Abliterated | `deepseek-v4.1-flash-uncensored` | Refuseless may use partners at peak times and requires zero retention. |
-| Original | `deepseek-v4.1-flash-1214` | A partner processes every request and may retain conversations. |
+| Abliterated | `deepseek-v4.1-flash-uncensored` | The AI provider may use partners at peak times. It requires zero retention for this variant. |
+| Original | `deepseek-v4.1-flash-1214` | A partner of the AI provider processes every request and may retain conversations. |
 
 The Abliterated model is tuned for fewer refusals. Requests may still be declined. Version pinning is unconfirmed. Keep personal and confidential information out of both models. [Compare data handling](https://antirefusal.com/en/pricing#faq).
 
@@ -91,9 +91,9 @@ The Abliterated model is tuned for fewer refusals. Requests may still be decline
 | [OpenCode cost calculator](https://antirefusal.com/en/opencode-cost) | Add the calls in a turn, including retries. Check per-request rounding before summing. |
 | [Client config generator](https://antirefusal.com/en/client-config) | Choose a model and a client. Copy the settings and keep the key in your own environment. |
 
-**Offline:** [Download the single HTML file](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.18/anti-refusal-tools.html) and open it in a modern browser. All three tools run locally. Links to documentation open online. No installation, account or API key is needed to use the tools. Language options: English, 日本語, 简体中文, 繁體中文, 한국어, Español, Português.
+**Offline:** [Select the HTML file](anti-refusal-tools.html), choose **Download raw file** on GitHub, then open it in a browser. All three tools run locally. Links to documentation open online. No installation, account or API key is needed to use the tools. Language options: English, 日本語, 简体中文, 繁體中文, 한국어, Español, Português.
 
-> The signup limit shown in the v2026.12.18 download is obsolete. We removed the account cap on December 19, 2026. [Check current availability and payment terms](https://antirefusal.com/en/pricing).
+> The signup cap in v2026.12.18 has been removed. Downloads do not update automatically. [Check current availability and payment terms](https://antirefusal.com/en/pricing).
 
 The comparison starts with a fictional plan. At the example rates, 31,625 reused tokens bring it level with our price. At 31,626 it costs less. [Check the math](https://antirefusal.com/en/guides/cache-break-even) or [browse 30 guides](https://antirefusal.com/en/guides).
 

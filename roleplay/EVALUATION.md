@@ -6,8 +6,8 @@ This is a blank test kit. There are no measured results. All characters are orig
 
 | DeepSeek V4.1 Flash variant | Model ID | Processing |
 |---|---|---|
-| Original | `deepseek-v4.1-flash-1214` | A Refuseless partner processes every request and may retain conversations. |
-| Adjusted (Abliterated) | `deepseek-v4.1-flash-uncensored` | Refuseless may use partners at peak times and requires zero retention for this variant. |
+| Original | `deepseek-v4.1-flash-1214` | A partner of the AI provider processes every request and may retain conversations. |
+| Adjusted (Abliterated) | `deepseek-v4.1-flash-uncensored` | The AI provider may use partners at peak times. It requires zero retention for this variant. |
 
 Neither zero retention nor refusal-free responses are guaranteed. Version pinning is unconfirmed. Use one language for the whole comparison; the Japanese sheet is a separate set.
 
@@ -93,7 +93,7 @@ For each variant divide matched charges, including failures and refusals, by mat
 
 ## Sources
 
-Checked 2026-12-19. Rates effective 2026-12-18. Recheck rates before paid use. The scenes, thresholds, round count and scoring rules are original test choices.
+Checked 2026-12-20. Rates effective 2026-12-18. Recheck rates before paid use. The scenes, thresholds, round count and scoring rules are original test choices.
 
 - [Anti-Refusal model IDs, processing, rates and rounding](https://antirefusal.com/models.json)
 - [Anti-Refusal pricing and connection guide](https://antirefusal.com/en/pricing)

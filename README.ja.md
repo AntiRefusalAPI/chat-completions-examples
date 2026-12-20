@@ -78,8 +78,8 @@ DeepSeek V4.1 Flash 1214の2モデルを同じキー・単価で使えます。H
 
 | モデル | `model` | 会話の扱い |
 |---|---|---|
-| 無検閲版（Abliterated） | `deepseek-v4.1-flash-uncensored` | Refuselessは混雑時に提携先でも処理します。いずれも会話を保存しない方針です |
-| 通常版 | `deepseek-v4.1-flash-1214` | 毎回提携先が処理し、会話を保存する場合があります |
+| 無検閲版（Abliterated） | `deepseek-v4.1-flash-uncensored` | 混雑時は外部の提携先でも処理する場合があります。どの処理先も会話を保存しない方針です。 |
+| 通常版 | `deepseek-v4.1-flash-1214` | 毎回、外部の提携先が処理し、会話が保存される場合があります。 |
 
 無検閲版は拒否を減らす調整がされていますが、応答が止まる場合もあります。版の固定は未確認です。どちらでも個人情報や秘密情報は送らないでください。[処理先と保存条件](https://antirefusal.com/pricing#faq)を確認できます。
 
@@ -93,9 +93,9 @@ DeepSeek V4.1 Flash 1214の2モデルを同じキー・単価で使えます。H
 | [OpenCodeの料金計算](https://antirefusal.com/opencode-cost) | 1ターンで発生した複数の呼び出しや再送を、1件ずつ端数処理して合計します。 |
 | [クライアント設定の生成](https://antirefusal.com/client-config) | クライアントとモデルを選んで設定をコピーします。キーは自分の利用環境で設定します。 |
 
-**オフラインで使う場合**は、[HTMLファイル](https://github.com/AntiRefusalAPI/chat-completions-examples/releases/download/v2026.12.18/anti-refusal-tools.html)を保存し、ブラウザで開いてください。3つのツールが日本語、英語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語で使えます。計算と設定生成に通信、登録、インストールは不要です。資料のリンクを開くときはインターネット接続が必要です。
+**オフラインで使う場合**は、[HTMLファイル](anti-refusal-tools.html)を選び、GitHubの「Download raw file」で保存してブラウザで開いてください。3つのツールが日本語、英語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語で使えます。計算と設定生成に通信、登録、インストールは不要です。資料のリンクを開くときはインターネット接続が必要です。
 
-> 添付版（v2026.12.18）に表示される登録人数の上限は旧情報です。2026年12月19日に人数制限を撤廃しました。[現在の受付状況と支払い条件](https://antirefusal.com/pricing)をご確認ください。
+> 旧版（v2026.12.18）の登録人数の上限は撤廃済みです。配布ファイルは自動更新されません。[現在の受付状況と支払い条件](https://antirefusal.com/pricing)をご確認ください。
 
 比較先の初期値は架空のプランです。出力を1,000トークンに固定し、入力10万トークンのうち31,625トークンを再利用すると同額、31,626トークンからは比較先が安くなります。[計算方法](https://antirefusal.com/guides/cache-break-even)・[技術記事30本](https://antirefusal.com/guides)
 
