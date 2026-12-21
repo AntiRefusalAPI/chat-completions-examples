@@ -10,6 +10,12 @@ Anti-Refusalは、[DeepSeek V4.1 Flash 1214の2モデル](https://antirefusal.co
 
 [Anti-Refusal](https://antirefusal.com/) は個人開発者向けの前払いAPIです。[LiteLLMの接続手順](LITELLM.md#litellmからanti-refusalを使う)では、送信先とモデルIDを無料で確認できます。[Pythonの実行例](litellm_chat.py)は `--send` を付けたときだけ有料のリクエストを送ります。
 
+## 開発用エージェントとAI SDKの設定
+
+[OpenCode V2・Pi・Hermes Agent・OpenClaw・oh-my-pi](SETUP.ja.md) · [OpenAPI仕様](openapi.json)
+
+モデルを選んで[通信なしで設定を保存](client_settings.py)できます。使用中の設定は変更しません。[AI SDKの例](chat-ai-sdk.mjs)は `node chat-ai-sdk.mjs original` で送信先を確認できます。`--send` を付けると有料です。[モデルごとの送信先と保存方針](SETUP.ja.md)を先に確認してください。
+
 ## OpenCode・Clineの接続設定
 
 設定の確認とコピーは無料です。APIにメッセージを送ると、前払い残高から利用料が引かれます。

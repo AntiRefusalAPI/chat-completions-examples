@@ -10,6 +10,12 @@ Anti-Refusal offers two [DeepSeek V4.1 Flash 1214 models](https://antirefusal.co
 
 [Anti-Refusal](https://antirefusal.com/en/) is a prepaid API for individual developers. To use LiteLLM, [preview the request offline](LITELLM.md) or try one paid prompt through the OpenAI-compatible route. The [Python example](litellm_chat.py) sends nothing until you add `--send`.
 
+## Set up a coding agent or the AI SDK
+
+[OpenCode V2, Pi, Hermes Agent, OpenClaw and oh-my-pi](SETUP.md) · [OpenAPI specification](openapi.json)
+
+Choose a model and [export settings offline](client_settings.py) without changing your current configuration. Preview one [AI SDK request](chat-ai-sdk.mjs) with `node chat-ai-sdk.mjs original`. Only `--send` uses paid credit. Check the [processing and retention policy for each model](SETUP.md) first.
+
 ## Connect OpenCode or Cline
 
 Preview and copy a configuration for free. Sending a prompt uses prepaid credit.

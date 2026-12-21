@@ -1,0 +1,61 @@
+{
+  "models": {
+    "providers": {
+      "antirefusal": {
+        "baseUrl": "https://api.antirefusal.com/v1",
+        "api": "openai-completions",
+        "apiKey": {
+          "source": "env",
+          "provider": "default",
+          "id": "ANTI_REFUSAL_API_KEY"
+        },
+        "models": [
+          {
+            "id": "deepseek-v4.1-flash-uncensored",
+            "name": "DeepSeek V4.1 Flash 1214 Abliterated",
+            "input": [
+              "text"
+            ],
+            "reasoning": true,
+            "cost": {
+              "input": 0.075,
+              "output": 0.37,
+              "cacheRead": 0.075,
+              "cacheWrite": 0.075
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "compat": {
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsUsageInStreaming": true,
+              "maxTokensField": "max_tokens"
+            }
+          },
+          {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek V4.1 Flash 1214",
+            "input": [
+              "text"
+            ],
+            "reasoning": true,
+            "cost": {
+              "input": 0.075,
+              "output": 0.37,
+              "cacheRead": 0.075,
+              "cacheWrite": 0.075
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "compat": {
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsUsageInStreaming": true,
+              "maxTokensField": "max_tokens"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

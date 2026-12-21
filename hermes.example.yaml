@@ -1,0 +1,9 @@
+providers:
+  antirefusal:
+    api: https://api.antirefusal.com/v1
+    key_env: ANTI_REFUSAL_API_KEY
+    api_mode: chat_completions
+    discover_models: false
+    models:
+      - deepseek-v4.1-flash-uncensored
+      - deepseek-v4.1-flash-1214
