@@ -8,6 +8,8 @@ Anti-Refusalは、[DeepSeek V4.1 Flash 1214の2モデル](https://antirefusal.co
 
 **チャージは$5から。** 入金ごとに反映から150日間使えます。自動チャージはありません。[モデルIDと単価（JSON）](https://antirefusal.com/models.json)
 
+[Anti-Refusal](https://antirefusal.com/) は個人開発者向けの前払いAPIです。[LiteLLMの接続手順](LITELLM.md#litellmからanti-refusalを使う)では、送信先とモデルIDを無料で確認できます。[Pythonの実行例](litellm_chat.py)は `--send` を付けたときだけ有料のリクエストを送ります。
+
 ## OpenCode・Clineの接続設定
 
 設定の確認とコピーは無料です。APIにメッセージを送ると、前払い残高から利用料が引かれます。

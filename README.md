@@ -8,6 +8,8 @@ Anti-Refusal offers two [DeepSeek V4.1 Flash 1214 models](https://antirefusal.co
 
 **Prepaid from $5.** Each top-up is valid for 150 days. No automatic top-ups. [Model IDs and rates (JSON)](https://antirefusal.com/models.json)
 
+[Anti-Refusal](https://antirefusal.com/en/) is a prepaid API for individual developers. To use LiteLLM, [preview the request offline](LITELLM.md) or try one paid prompt through the OpenAI-compatible route. The [Python example](litellm_chat.py) sends nothing until you add `--send`.
+
 ## Connect OpenCode or Cline
 
 Preview and copy a configuration for free. Sending a prompt uses prepaid credit.
