@@ -1,0 +1,31 @@
+- insert:
+    - id: llm-pi-ai-antirefusal
+      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      config:
+        provider: antirefusal
+        displayName: Anti-Refusal
+        apiKeyEnv: ANTI_REFUSAL_API_KEY
+        api: openai-completions
+        baseURL: https://api.antirefusal.com/v1
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: false
+          supportsUsageInStreaming: true
+          supportsStrictMode: false
+          maxTokensField: max_tokens
+          promptCacheKeyMode: disabled
+        models:
+          - id: deepseek-v4.1-flash-uncensored
+            name: DeepSeek V4.1 Flash 1214 Abliterated
+            input: [text]
+            contextWindow: 1048576
+            maxTokens: 131072
+          - id: deepseek-v4.1-flash-1214
+            name: DeepSeek V4.1 Flash 1214
+            input: [text]
+            contextWindow: 1048576
+            maxTokens: 131072

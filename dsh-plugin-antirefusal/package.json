@@ -1,0 +1,11 @@
+{
+  "name": "dsh-plugin-antirefusal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adds the two Anti-Refusal DeepSeek V4.1 Flash text models to DeepSeek Harness.",
+  "author": "Anti-Refusal",
+  "keywords": ["dsh-plugin", "deepseek-harness", "antirefusal", "chat-completions"],
+  "engines": { "dsh": "0.3.0-rc.4" },
+  "files": ["cordis.patch.yml", "README.md", "README.ja.md"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
