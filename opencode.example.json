@@ -24,6 +24,41 @@
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen4-35b-uncensored": {
+          "name": "Qwen4 35B Uncensored",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
+        "qwen4-35b": {
+          "name": "Qwen4 35B",
+          "limit": {
+            "context": 1048576,
+            "output": 66560
+          }
+        },
+        "glm-5.3-flash-uncensored": {
+          "name": "GLM 5.3 Flash Uncensored",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
+        "kimi-k3.1-pro-uncensored": {
+          "name": "Kimi K3.1 Pro Uncensored",
+          "limit": {
+            "context": 655360,
+            "output": 131072
+          }
+        },
+        "kimi-k3.1-pro": {
+          "name": "Kimi K3.1 Pro",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
         }
       }
     }

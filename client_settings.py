@@ -1,7 +1,8 @@
 """Preview Anti-Refusal agent settings or export one file to a new folder.
 
 Python 3.10+. No network calls, credentials or reads of existing settings.
-Source: https://antirefusal.com/models.json (checked 2026-12-21).
+Source: https://antirefusal.com/models.json (checked 2026-12-24).
+--model takes all (default), both (the two DeepSeek models) or one choice.
 Usage: python client_settings.py pi --model original --out ./new-folder
 """
 import argparse
@@ -34,12 +35,68 @@ MODELS = {
          'compat': {'supportsStore': False,
                     'supportsDeveloperRole': False,
                     'supportsUsageInStreaming': True,
+                    'maxTokensField': 'max_tokens'}},
+    "qwen4-35b-uncensored": {'id': 'qwen4-35b-uncensored',
+         'name': 'Qwen4 35B Uncensored',
+         'input': ['text'],
+         'reasoning': True,
+         'cost': {'input': 0.085, 'output': 0.27, 'cacheRead': 0.085, 'cacheWrite': 0.085},
+         'contextWindow': 1048576,
+         'maxTokens': 131072,
+         'compat': {'supportsStore': False,
+                    'supportsDeveloperRole': False,
+                    'supportsUsageInStreaming': True,
+                    'maxTokensField': 'max_tokens'}},
+    "qwen4-35b": {'id': 'qwen4-35b',
+         'name': 'Qwen4 35B',
+         'input': ['text'],
+         'reasoning': True,
+         'cost': {'input': 0.085, 'output': 0.27, 'cacheRead': 0.085, 'cacheWrite': 0.085},
+         'contextWindow': 1048576,
+         'maxTokens': 66560,
+         'compat': {'supportsStore': False,
+                    'supportsDeveloperRole': False,
+                    'supportsUsageInStreaming': True,
+                    'maxTokensField': 'max_tokens'}},
+    "glm-5.3-flash-uncensored": {'id': 'glm-5.3-flash-uncensored',
+         'name': 'GLM 5.3 Flash Uncensored',
+         'input': ['text'],
+         'reasoning': True,
+         'cost': {'input': 0.2, 'output': 0.83, 'cacheRead': 0.2, 'cacheWrite': 0.2},
+         'contextWindow': 1048576,
+         'maxTokens': 131072,
+         'compat': {'supportsStore': False,
+                    'supportsDeveloperRole': False,
+                    'supportsUsageInStreaming': True,
+                    'maxTokensField': 'max_tokens'}},
+    "kimi-k3.1-pro-uncensored": {'id': 'kimi-k3.1-pro-uncensored',
+         'name': 'Kimi K3.1 Pro Uncensored',
+         'input': ['text'],
+         'reasoning': True,
+         'cost': {'input': 2.32, 'output': 4.65, 'cacheRead': 2.32, 'cacheWrite': 2.32},
+         'contextWindow': 655360,
+         'maxTokens': 131072,
+         'compat': {'supportsStore': False,
+                    'supportsDeveloperRole': False,
+                    'supportsUsageInStreaming': True,
+                    'maxTokensField': 'max_tokens'}},
+    "kimi-k3.1-pro": {'id': 'kimi-k3.1-pro',
+         'name': 'Kimi K3.1 Pro',
+         'input': ['text'],
+         'reasoning': True,
+         'cost': {'input': 2.32, 'output': 4.65, 'cacheRead': 2.32, 'cacheWrite': 2.32},
+         'contextWindow': 1048576,
+         'maxTokens': 131072,
+         'compat': {'supportsStore': False,
+                    'supportsDeveloperRole': False,
+                    'supportsUsageInStreaming': True,
                     'maxTokensField': 'max_tokens'}}
 }
 
 
 def settings(client, variant):
-    rows = list(MODELS.values()) if variant == "both" else [MODELS[variant]]
+    rows = (list(MODELS.values()) if variant == "all" else
+            [MODELS["abliterated"], MODELS["original"]] if variant == "both" else [MODELS[variant]])
     if client == "hermes":
         return ("providers:\n  antirefusal:\n"
                 f"    api: {BASE}\n    key_env: {KEY}\n"
@@ -65,7 +122,7 @@ def settings(client, variant):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("client", choices=FILES)
-    parser.add_argument("--model", choices=["both", *MODELS], default="both")
+    parser.add_argument("--model", choices=["all", "both", *MODELS], default="all")
     parser.add_argument("--out", type=Path, help="new directory only; omit to preview on stdout")
     args = parser.parse_args()
     text = settings(args.client, args.model)

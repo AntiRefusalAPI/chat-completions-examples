@@ -8,8 +8,13 @@
 |---|---|---|
 | `abliterated` | [deepseek-v4.1-flash-uncensored](https://antirefusal.com/models/deepseek-v4-1-flash-1214-abliterated) | 無検閲版。混雑時の提携先も含め会話を保存しない方針です。実際の削除は確認できません。回答が拒否される場合があります。 |
 | `original` | [deepseek-v4.1-flash-1214](https://antirefusal.com/models/deepseek-v4-1-flash-1214) | 通常版。毎回提携先が処理し、会話が保存される可能性があります。 |
+| `qwen4-35b-uncensored` | [qwen4-35b-uncensored](https://antirefusal.com/models/qwen4-35b-uncensored) | 無検閲版。混雑時の提携先を含め会話を保存しない方針です。実際の削除は確認できません。回答が拒否される場合があります。 |
+| `qwen4-35b` | [qwen4-35b](https://antirefusal.com/models/qwen4-35b) | 通常版。毎回提携先が処理し、会話が保存される可能性があります。 |
+| `glm-5.3-flash-uncensored` | [glm-5.3-flash-uncensored](https://antirefusal.com/models/glm-5-3-flash-uncensored) | 無検閲版。混雑時の提携先を含め会話を保存しない方針です。実際の削除は確認できません。回答が拒否される場合があります。 |
+| `kimi-k3.1-pro-uncensored` | [kimi-k3.1-pro-uncensored](https://antirefusal.com/models/kimi-k3-1-pro-uncensored) | 無検閲版。混雑時の提携先を含め会話を保存しない方針です。実際の削除は確認できません。回答が拒否される場合があります。 |
+| `kimi-k3.1-pro` | [kimi-k3.1-pro](https://antirefusal.com/models/kimi-k3-1-pro) | 通常版。毎回提携先が処理し、会話が保存される可能性があります。 |
 
-どちらも接続先は `https://api.antirefusal.com/v1` で、同じキーを使えます。配信版の固定は未確認です。テキストのChat Completionsに対応しています。`GET /v1/models` による自動検出には対応していないため、必要に応じてIDを手動で指定してください。
+どちらも接続先は `https://api.antirefusal.com/v1` で、同じキーを使えます。Kimi K3.1 Pro 無検閲版は入力と出力の合計が655,360トークンまで、`qwen4-35b` の出力は66,560トークンまでです。配信版の固定は未確認です。テキストのChat Completionsに対応しています。`GET /v1/models` による自動検出には対応していないため、必要に応じてIDを手動で指定してください。
 
 ## 設定を無料で確認・保存する
 
@@ -20,9 +25,9 @@ python client_settings.py pi --model original
 python client_settings.py pi --model original --out ./pi-settings
 ```
 
-Windowsでは `py -3`、macOS・Linuxでは `python3` でも実行できます。1行目は表示のみで、2行目は**新しいフォルダー**に設定を保存します。`--model` を省くと両方のモデルが入ります。アプリに合わせて `pi` を入れ替えてください。
+Windowsでは `py -3`、macOS・Linuxでは `python3` でも実行できます。1行目は表示のみで、2行目は**新しいフォルダー**に設定を保存します。`--model` を省くと7モデルすべてが入ります（`--model both` はDeepSeekの2モデルだけです）。アプリに合わせて `pi` を入れ替えてください。
 
-| 指定する値 | 両モデルの設定例 | 既定の配置先 | 追加する項目 |
+| 指定する値 | 全モデルの設定例 | 既定の配置先 | 追加する項目 |
 |---|---|---|---|
 | `opencode` | [OpenCode V2](opencode.example.json) | プロジェクト直下の `opencode.json` | `providers.antirefusal` |
 | `pi` | [Pi](pi-models.example.json) | `~/.pi/agent/models.json` | `providers.antirefusal` |
@@ -52,4 +57,4 @@ npm install ai@7.1.16 @ai-sdk/openai-compatible@3.0.110
 node chat-ai-sdk.mjs original --send
 ```
 
-タイムアウトやHTTP 429の後は、再送前に利用履歴を確認します。HTTP 402は予約に必要な利用可能残高が足りない状態です。[単価と上限](https://antirefusal.com/models.json)の確認日は2026-12-21。OpenCode 2.6.1、Pi 1.10.0、Hermes 1.0.8、OpenClaw 2026.12.16、oh-my-pi 19.8.6で模擬応答を使いました。実際の課金や各開発元による採用は未確認です。
+タイムアウトやHTTP 429の後は、再送前に利用履歴を確認します。HTTP 402は予約に必要な利用可能残高が足りない状態です。[単価と上限](https://antirefusal.com/models.json)の確認日は2026-12-24。DeepSeekの2モデルはOpenCode 2.6.1、Pi 1.10.0、Hermes 1.0.8、OpenClaw 2026.12.16、oh-my-pi 19.8.6で模擬応答を使いました。ほかの5モデルは公開モデル一覧から追加しました。ほかの5モデルは2026-12-24に、仕入れ先へ直接送った短いリクエストに1回ずつ応答しました。この5モデルの、Anti-Refusal APIを通した送信は試していません。実際の課金や各開発元による採用は未確認です。

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Anti-Refusal API",
-    "version": "2026-12-21",
+    "version": "2026-12-24",
     "description": "Prepaid text Chat Completions for individual developers. Requests use paid balance. No personal or confidential data. Check eligibility, model-specific processing and retention before use. Model version pinning is unconfirmed. This document describes the supported subset.",
     "termsOfService": "https://antirefusal.com/en/terms",
     "x-logo": {
@@ -85,7 +85,7 @@
             }
           },
           "403": {
-            "description": "Payment review or access restriction.",
+            "description": "Payment review, access restriction, or model terms not yet accepted (catalog_consent_required).",
             "content": {
               "application/json": {
                 "schema": {
@@ -105,7 +105,7 @@
             }
           },
           "503": {
-            "description": "Service paused or unavailable. Check status before retrying.",
+            "description": "Service paused or the selected model is unavailable (model_unavailable). Check status before retrying.",
             "content": {
               "application/json": {
                 "schema": {
@@ -143,7 +143,12 @@
             "type": "string",
             "enum": [
               "deepseek-v4.1-flash-uncensored",
-              "deepseek-v4.1-flash-1214"
+              "deepseek-v4.1-flash-1214",
+              "qwen4-35b-uncensored",
+              "qwen4-35b",
+              "glm-5.3-flash-uncensored",
+              "kimi-k3.1-pro-uncensored",
+              "kimi-k3.1-pro"
             ]
           },
           "messages": {
@@ -168,12 +173,14 @@
           "max_tokens": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 131072
+            "maximum": 131072,
+            "description": "Model-specific maximum. 131072 unless listed: qwen4-35b: 66560. For kimi-k3.1-pro-uncensored, the request size in UTF-8 bytes, plus 256 per message and tool (plus 256 once) and the output limit, must not exceed 655360."
           },
           "max_completion_tokens": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 131072
+            "maximum": 131072,
+            "description": "Model-specific maximum. 131072 unless listed: qwen4-35b: 66560. For kimi-k3.1-pro-uncensored, the request size in UTF-8 bytes, plus 256 per message and tool (plus 256 once) and the output limit, must not exceed 655360."
           },
           "n": {
             "type": "integer",
@@ -185,7 +192,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Tool"
-            }
+            },
+            "description": "Function tools."
           }
         },
         "required": [
@@ -216,7 +224,50 @@
               ]
             }
           ]
-        }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "enum": [
+                  "qwen4-35b"
+                ]
+              },
+              "max_tokens": {
+                "maximum": 66560
+              },
+              "max_completion_tokens": {
+                "maximum": 66560
+              }
+            }
+          },
+          {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "enum": [
+                  "deepseek-v4.1-flash-uncensored",
+                  "deepseek-v4.1-flash-1214",
+                  "qwen4-35b-uncensored",
+                  "glm-5.3-flash-uncensored",
+                  "kimi-k3.1-pro-uncensored",
+                  "kimi-k3.1-pro"
+                ]
+              },
+              "max_tokens": {
+                "maximum": 131072
+              },
+              "max_completion_tokens": {
+                "maximum": 131072
+              }
+            }
+          }
+        ]
       },
       "Message": {
         "type": "object",

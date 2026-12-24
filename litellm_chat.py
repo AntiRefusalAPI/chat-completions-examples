@@ -7,7 +7,14 @@ BASE = "https://api.antirefusal.com/v1"
 MODELS = {
     "abliterated": "deepseek-v4.1-flash-uncensored",
     "original": "deepseek-v4.1-flash-1214",
+    "qwen4-35b-uncensored": "qwen4-35b-uncensored",
+    "qwen4-35b": "qwen4-35b",
+    "glm-5.3-flash-uncensored": "glm-5.3-flash-uncensored",
+    "kimi-k3.1-pro-uncensored": "kimi-k3.1-pro-uncensored",
+    "kimi-k3.1-pro": "kimi-k3.1-pro",
 }
+# A partner processes every request to these models and may retain conversations.
+ORIGINALS = {"deepseek-v4.1-flash-1214", "qwen4-35b", "kimi-k3.1-pro"}
 
 
 def main():
@@ -18,7 +25,7 @@ def main():
     args = parser.parse_args()
     model = MODELS[args.model]
     print(f"POST {BASE}/chat/completions | {model} | stream={args.stream}")
-    if args.model == "original":
+    if model in ORIGINALS:
         print("A partner processes every Original request and may retain conversations.")
     else:
         print("The AI provider may use partners at peak times and requires zero retention for this model.")
