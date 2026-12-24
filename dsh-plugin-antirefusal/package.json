@@ -2,7 +2,7 @@
   "name": "dsh-plugin-antirefusal",
   "version": "1.1.0",
   "private": true,
-  "description": "Adds seven Anti-Refusal text models (Qwen4 35B, DeepSeek V4.1 Flash, GLM 5.3 Flash, Kimi K3.1 Pro) to DeepSeek Harness.",
+  "description": "Adds six Anti-Refusal text models (Qwen4 35B Uncensored, DeepSeek V4.1 Flash, GLM 5.3 Flash, Kimi K3.1 Pro) to DeepSeek Harness.",
   "author": "Anti-Refusal",
   "keywords": ["dsh-plugin", "deepseek-harness", "antirefusal", "chat-completions"],
   "engines": { "dsh": "0.3.0-rc.4" },
