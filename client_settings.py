@@ -1,7 +1,7 @@
 """Preview Anti-Refusal agent settings or export one file to a new folder.
 
 Python 3.10+. No network calls, credentials or reads of existing settings.
-Source: https://antirefusal.com/models.json (checked 2026-12-24).
+Source: https://antirefusal.com/models.json (checked 2026-12-25).
 --model takes all (default), both (the two DeepSeek models) or one choice.
 Usage: python client_settings.py pi --model original --out ./new-folder
 """
@@ -43,17 +43,6 @@ MODELS = {
          'cost': {'input': 0.085, 'output': 0.27, 'cacheRead': 0.085, 'cacheWrite': 0.085},
          'contextWindow': 1048576,
          'maxTokens': 131072,
-         'compat': {'supportsStore': False,
-                    'supportsDeveloperRole': False,
-                    'supportsUsageInStreaming': True,
-                    'maxTokensField': 'max_tokens'}},
-    "qwen4-35b": {'id': 'qwen4-35b',
-         'name': 'Qwen4 35B',
-         'input': ['text'],
-         'reasoning': True,
-         'cost': {'input': 0.085, 'output': 0.27, 'cacheRead': 0.085, 'cacheWrite': 0.085},
-         'contextWindow': 1048576,
-         'maxTokens': 66560,
          'compat': {'supportsStore': False,
                     'supportsDeveloperRole': False,
                     'supportsUsageInStreaming': True,

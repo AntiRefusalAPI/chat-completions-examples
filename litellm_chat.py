@@ -8,13 +8,12 @@ MODELS = {
     "abliterated": "deepseek-v4.1-flash-uncensored",
     "original": "deepseek-v4.1-flash-1214",
     "qwen4-35b-uncensored": "qwen4-35b-uncensored",
-    "qwen4-35b": "qwen4-35b",
     "glm-5.3-flash-uncensored": "glm-5.3-flash-uncensored",
     "kimi-k3.1-pro-uncensored": "kimi-k3.1-pro-uncensored",
     "kimi-k3.1-pro": "kimi-k3.1-pro",
 }
 # A partner processes every request to these models and may retain conversations.
-ORIGINALS = {"deepseek-v4.1-flash-1214", "qwen4-35b", "kimi-k3.1-pro"}
+ORIGINALS = {"deepseek-v4.1-flash-1214", "kimi-k3.1-pro"}
 
 
 def main():

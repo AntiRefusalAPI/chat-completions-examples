@@ -32,13 +32,6 @@
             "output": 131072
           }
         },
-        "qwen4-35b": {
-          "name": "Qwen4 35B",
-          "limit": {
-            "context": 1048576,
-            "output": 66560
-          }
-        },
         "glm-5.3-flash-uncensored": {
           "name": "GLM 5.3 Flash Uncensored",
           "limit": {

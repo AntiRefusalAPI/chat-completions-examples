@@ -4,19 +4,18 @@
 
 **Qwen4 35B: $0.085 per million input tokens and $0.27 per million output tokens. DeepSeek V4.1 Flash: $0.075 and $0.37.** Cached input costs the same as fresh input. Output includes reasoning.
 
-Anti-Refusal offers seven text models through OpenAI-compatible Chat Completions, all with one key and one prepaid balance. If you’re looking for an uncensored API, choose an **Uncensored** or **Abliterated** model. These are tuned for fewer refusals, but requests can still be declined. Version pinning is unconfirmed.
+Anti-Refusal offers six text models through OpenAI-compatible Chat Completions, all with one key and one prepaid balance. If you’re looking for an uncensored API, choose an **Uncensored** or **Abliterated** model. These are tuned for fewer refusals, but requests can still be declined. Version pinning is unconfirmed.
 
 | Model | Model ID | Input / output per 1M tokens | Balance needed to start: default output limit (`max_tokens=1`) |
 |---|---|---|---|
 | [DeepSeek V4.1 Flash 1214 Abliterated](https://antirefusal.com/en/models/deepseek-v4-1-flash-1214-abliterated) | `deepseek-v4.1-flash-uncensored` | $0.075 / $0.37 | $0.127140 ($0.078644) |
 | [DeepSeek V4.1 Flash 1214](https://antirefusal.com/en/models/deepseek-v4-1-flash-1214) | `deepseek-v4.1-flash-1214` | $0.075 / $0.37 | $0.127140 ($0.078644) |
 | [Qwen4 35B Uncensored](https://antirefusal.com/en/models/qwen4-35b-uncensored) | `qwen4-35b-uncensored` | $0.085 / $0.27 | $0.124520 ($0.089130) |
-| [Qwen4 35B](https://antirefusal.com/en/models/qwen4-35b) | `qwen4-35b` | $0.085 / $0.27 | $0.107102 ($0.089130) |
 | [GLM 5.3 Flash Uncensored](https://antirefusal.com/en/models/glm-5-3-flash-uncensored) | `glm-5.3-flash-uncensored` | $0.20 / $0.83 | $0.318506 ($0.209718) |
 | [Kimi K3.1 Pro Uncensored](https://antirefusal.com/en/models/kimi-k3-1-pro-uncensored) | `kimi-k3.1-pro-uncensored` | $2.32 / $4.65 | $2.129920 ($1.520440) |
 | [Kimi K3.1 Pro](https://antirefusal.com/en/models/kimi-k3-1-pro) | `kimi-k3.1-pro` | $2.32 / $4.65 | $3.042182 ($2.432702) |
 
-To try Qwen4 35B, set `model` to `qwen4-35b-uncensored` (or `qwen4-35b` for the original). [Rates, limits and data handling for every model](https://antirefusal.com/en/pricing).
+To try Qwen4 35B, set `model` to `qwen4-35b-uncensored`. [Rates, limits and data handling for every model](https://antirefusal.com/en/pricing). The original `qwen4-35b` has been unavailable since 2026-12-25: our upstream provider no longer lists it. Requests to it return HTTP 503 without a charge. `qwen4-35b-uncensored` is still available.
 
 **Prepaid from $5.** Each top-up is valid for 150 days. No automatic top-ups. [Model IDs and rates (JSON)](https://antirefusal.com/models.json)
 
@@ -51,7 +50,7 @@ We pause new registrations and top-ups when total top-ups across all accounts re
 
 ### OpenCode V2 CLI
 
-Save the OpenCode settings you selected above as `opencode.json`. For all seven models, save [opencode.example.json](opencode.example.json) under that name. In an existing project, merge only `providers.antirefusal`. Set `ANTI_REFUSAL_API_KEY` with your local secret manager. Run **only the command for your configured model** in the project folder.
+Save the OpenCode settings you selected above as `opencode.json`. For all six models, save [opencode.example.json](opencode.example.json) under that name. In an existing project, merge only `providers.antirefusal`. Set `ANTI_REFUSAL_API_KEY` with your local secret manager. Run **only the command for your configured model** in the project folder.
 
 **Qwen4 35B Uncensored**
 
@@ -99,12 +98,12 @@ Alternatively, use `node chat.mjs` with built-in fetch or `bash chat.sh` with cu
 
 ## Choose a model
 
-All seven models use the same API key. See the [table above](#anti-refusal-api-examples-qwen4-35b-deepseek-v41-flash-glm-and-kimi) for IDs, rates and the balance needed to start a request. Each HTTP example makes a single request; change only the `model` value.
+All six models use the same API key. See the [table above](#anti-refusal-api-examples-qwen4-35b-deepseek-v41-flash-glm-and-kimi) for IDs, rates and the balance needed to start a request. Each HTTP example makes a single request; change only the `model` value.
 
 | Models | Conversation handling |
 |---|---|
 | `deepseek-v4.1-flash-uncensored`, `qwen4-35b-uncensored`, `glm-5.3-flash-uncensored`, `kimi-k3.1-pro-uncensored` | The AI provider may use partners at peak times. It requires zero retention for these models. |
-| `deepseek-v4.1-flash-1214`, `qwen4-35b`, `kimi-k3.1-pro` | A partner of the AI provider processes every request and may retain conversations. |
+| `deepseek-v4.1-flash-1214`, `kimi-k3.1-pro` | A partner of the AI provider processes every request and may retain conversations. |
 
 Uncensored and Abliterated models are tuned for fewer refusals. Requests may still be declined. Version pinning is unconfirmed. Kimi K3.1 Pro Uncensored accepts at most 655,360 tokens of input plus output. Keep personal and confidential information out of all models. [Compare data handling](https://antirefusal.com/en/pricing#faq).
 

@@ -72,28 +72,6 @@
           }
         },
         {
-          "id": "qwen4-35b",
-          "name": "Qwen4 35B",
-          "input": [
-            "text"
-          ],
-          "reasoning": true,
-          "cost": {
-            "input": 0.085,
-            "output": 0.27,
-            "cacheRead": 0.085,
-            "cacheWrite": 0.085
-          },
-          "contextWindow": 1048576,
-          "maxTokens": 66560,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsUsageInStreaming": true,
-            "maxTokensField": "max_tokens"
-          }
-        },
-        {
           "id": "glm-5.3-flash-uncensored",
           "name": "GLM 5.3 Flash Uncensored",
           "input": [

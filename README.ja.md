@@ -4,19 +4,18 @@
 
 **100万トークンあたり、Qwen4 35Bは入力$0.085・出力$0.27、DeepSeek V4.1 Flashは入力$0.075・出力$0.37です。** キャッシュ入力も通常の入力と同額で、出力は推論を含みます。
 
-Anti-Refusalは、7つのテキストモデルをOpenAI互換のChat Completionsで提供しています。キーと前払い残高は共通です。無検閲APIを探している方は **Uncensored／Abliterated** のモデルを選べます。回答の拒否を減らすよう調整していますが、拒否される場合もあります。配信される版の固定は未確認です。
+Anti-Refusalは、6つのテキストモデルをOpenAI互換のChat Completionsで提供しています。キーと前払い残高は共通です。無検閲APIを探している方は **Uncensored／Abliterated** のモデルを選べます。回答の拒否を減らすよう調整していますが、拒否される場合もあります。配信される版の固定は未確認です。
 
 | モデル | モデルID | 100万トークンの入力／出力 | 開始に必要な残高：出力上限が既定値のとき（`max_tokens=1`） |
 |---|---|---|---|
 | [DeepSeek V4.1 Flash 1214 Abliterated](https://antirefusal.com/models/deepseek-v4-1-flash-1214-abliterated) | `deepseek-v4.1-flash-uncensored` | $0.075 / $0.37 | $0.127140 ($0.078644) |
 | [DeepSeek V4.1 Flash 1214](https://antirefusal.com/models/deepseek-v4-1-flash-1214) | `deepseek-v4.1-flash-1214` | $0.075 / $0.37 | $0.127140 ($0.078644) |
 | [Qwen4 35B Uncensored](https://antirefusal.com/models/qwen4-35b-uncensored) | `qwen4-35b-uncensored` | $0.085 / $0.27 | $0.124520 ($0.089130) |
-| [Qwen4 35B](https://antirefusal.com/models/qwen4-35b) | `qwen4-35b` | $0.085 / $0.27 | $0.107102 ($0.089130) |
 | [GLM 5.3 Flash Uncensored](https://antirefusal.com/models/glm-5-3-flash-uncensored) | `glm-5.3-flash-uncensored` | $0.20 / $0.83 | $0.318506 ($0.209718) |
 | [Kimi K3.1 Pro Uncensored](https://antirefusal.com/models/kimi-k3-1-pro-uncensored) | `kimi-k3.1-pro-uncensored` | $2.32 / $4.65 | $2.129920 ($1.520440) |
 | [Kimi K3.1 Pro](https://antirefusal.com/models/kimi-k3-1-pro) | `kimi-k3.1-pro` | $2.32 / $4.65 | $3.042182 ($2.432702) |
 
-Qwen4 35Bを試すときは `model` を `qwen4-35b-uncensored`（通常版は `qwen4-35b`）にします。[全モデルの料金・上限・データの扱い](https://antirefusal.com/pricing)。
+Qwen4 35Bを試すときは `model` を `qwen4-35b-uncensored` にします。[全モデルの料金・上限・データの扱い](https://antirefusal.com/pricing)。通常版の `qwen4-35b` は、仕入れ先の提供モデル一覧から外れたため、2026-12-25から利用できません。送信しても503が返り、料金はかかりません。`qwen4-35b-uncensored` は引き続き使えます。
 
 **チャージは$5から。** 入金ごとに反映から150日間使えます。自動チャージはありません。[モデルIDと単価（JSON）](https://antirefusal.com/models.json)
 
@@ -51,7 +50,7 @@ Qwen4 35Bを試すときは `model` を `qwen4-35b-uncensored`（通常版は `q
 
 ### OpenCode V2（コマンドライン版）
 
-上の表で選んだOpenCode用の設定を `opencode.json` として保存します。7モデルを使う場合は[7モデル用の設定例](opencode.example.json)を同じ名前で保存します。既存の設定には `providers.antirefusal` だけを追加します。
+上の表で選んだOpenCode用の設定を `opencode.json` として保存します。6モデルを使う場合は[6モデル用の設定例](opencode.example.json)を同じ名前で保存します。既存の設定には `providers.antirefusal` だけを追加します。
 
 手元の秘密情報管理ツールで環境変数 `ANTI_REFUSAL_API_KEY` にキーを設定し、プロジェクトのフォルダーで**設定したモデルのコマンドだけ**を実行します。
 
@@ -101,12 +100,12 @@ python chat.py
 
 ## モデルを選ぶ
 
-7モデルとも同じAPIキーを使います。ID・単価・開始に必要な残高は冒頭の表を確認してください。HTTPのサンプルは1回送ります。変えるのは `model` の値だけです。
+6モデルとも同じAPIキーを使います。ID・単価・開始に必要な残高は冒頭の表を確認してください。HTTPのサンプルは1回送ります。変えるのは `model` の値だけです。
 
 | モデル | 会話の扱い |
 |---|---|
 | `deepseek-v4.1-flash-uncensored`、`qwen4-35b-uncensored`、`glm-5.3-flash-uncensored`、`kimi-k3.1-pro-uncensored` | 混雑時は外部の提携先でも処理する場合があります。どの処理先も会話を保存しない方針です。 |
-| `deepseek-v4.1-flash-1214`、`qwen4-35b`、`kimi-k3.1-pro` | 毎回、外部の提携先が処理し、会話が保存される場合があります。 |
+| `deepseek-v4.1-flash-1214`、`kimi-k3.1-pro` | 毎回、外部の提携先が処理し、会話が保存される場合があります。 |
 
 Uncensored／Abliteratedは拒否を減らす調整をしていますが、拒否や停止が起こる場合もあります。版の固定は未確認です。Kimi K3.1 Pro 無検閲版は入力と出力の合計が655,360トークンまでです。どのモデルでも個人情報や秘密情報は送らないでください。[処理先と保存条件](https://antirefusal.com/pricing#faq)を確認できます。
 
