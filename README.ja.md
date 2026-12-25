@@ -27,6 +27,88 @@ Qwen4 35Bを試すときは `model` を `qwen4-35b-uncensored` にします。[�
 
 モデルを選んで[通信なしで設定を保存](client_settings.py)できます。使用中の設定は変更しません。[AI SDKの例](chat-ai-sdk.mjs)は `node chat-ai-sdk.mjs original` で送信先を確認できます。`--send` を付けると有料です。[モデルごとの送信先と保存方針](SETUP.ja.md)を先に確認してください。
 
+## OpenCodeで無検閲モデルを使う（Use an uncensored model in OpenCode）
+
+無検閲版のDeepSeek V4.1 Flash 1214 Abliteratedを、OpenAI互換のAPIでOpenCode 1.x・2.xから使えます。 料金は100万トークンあたり入力$0.075・出力$0.37です。
+
+1.xと2.xは設定の書き方が違います。先にバージョンを確認してください。
+
+```sh
+opencode --version
+```
+
+### OpenCode 1.x の opencode.json
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "antirefusal": {
+      "name": "Anti-Refusal",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://api.antirefusal.com/v1",
+        "apiKey": "{env:ANTI_REFUSAL_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash-uncensored": {
+          "name": "DeepSeek V4.1 Flash 1214 Abliterated",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### OpenCode 2.x の opencode.json
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "antirefusal": {
+      "name": "Anti-Refusal",
+      "env": [
+        "ANTI_REFUSAL_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.antirefusal.com/v1"
+      },
+      "models": {
+        "deepseek-v4.1-flash-uncensored": {
+          "name": "DeepSeek V4.1 Flash 1214 Abliterated",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+どちらかをプロジェクトのフォルダーに `opencode.json` として保存し、手元の秘密情報管理ツールで環境変数 `ANTI_REFUSAL_API_KEY` を設定します。プロンプトを送ると前払い残高を使います。
+
+OpenCode 1.x:
+
+```sh
+opencode run --model antirefusal/deepseek-v4.1-flash-uncensored "Reply with OK."
+```
+
+OpenCode 2.x:
+
+```sh
+opencode --standalone run --title "API check" --model antirefusal/deepseek-v4.1-flash-uncensored "Reply with OK."
+```
+
+[全モデル（1.x）](https://antirefusal.com/settings/opencode-v1.json)・[全モデル（2.x）](opencode.example.json)・[設定手順](https://antirefusal.com/guides/opencode)
+
 ## OpenCode・Clineの接続設定
 
 設定の確認とコピーは無料です。APIにメッセージを送ると、前払い残高から利用料が引かれます。

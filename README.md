@@ -27,6 +27,88 @@ To try Qwen4 35B, set `model` to `qwen4-35b-uncensored`. [Rates, limits and data
 
 Choose a model and [export settings offline](client_settings.py) without changing your current configuration. Preview one [AI SDK request](chat-ai-sdk.mjs) with `node chat-ai-sdk.mjs original`. Only `--send` uses paid credit. Check the [processing and retention policy for each model](SETUP.md) first.
 
+## Use an uncensored model in OpenCode
+
+Run DeepSeek V4.1 Flash 1214 Abliterated in OpenCode 1.x or 2.x over an OpenAI-compatible API. It costs $0.075 per million input tokens and $0.37 per million output tokens.
+
+The two versions use different config formats, so check yours first.
+
+```sh
+opencode --version
+```
+
+### opencode.json for OpenCode 1.x
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "antirefusal": {
+      "name": "Anti-Refusal",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://api.antirefusal.com/v1",
+        "apiKey": "{env:ANTI_REFUSAL_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash-uncensored": {
+          "name": "DeepSeek V4.1 Flash 1214 Abliterated",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### opencode.json for OpenCode 2.x
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "antirefusal": {
+      "name": "Anti-Refusal",
+      "env": [
+        "ANTI_REFUSAL_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.antirefusal.com/v1"
+      },
+      "models": {
+        "deepseek-v4.1-flash-uncensored": {
+          "name": "DeepSeek V4.1 Flash 1214 Abliterated",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Save one of them as `opencode.json` in your project folder and set `ANTI_REFUSAL_API_KEY` with your local secret manager. A prompt uses prepaid credit.
+
+OpenCode 1.x:
+
+```sh
+opencode run --model antirefusal/deepseek-v4.1-flash-uncensored "Reply with OK."
+```
+
+OpenCode 2.x:
+
+```sh
+opencode --standalone run --title "API check" --model antirefusal/deepseek-v4.1-flash-uncensored "Reply with OK."
+```
+
+[All models, 1.x](https://antirefusal.com/settings/opencode-v1.json) · [All models, 2.x](opencode.example.json) · [Setup steps](https://antirefusal.com/en/guides/opencode)
+
 ## Connect OpenCode or Cline
 
 Preview and copy a configuration for free. Sending a prompt uses prepaid credit.
