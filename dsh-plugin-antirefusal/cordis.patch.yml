@@ -20,32 +20,37 @@
           promptCacheKeyMode: disabled
         models:
           - id: deepseek-v4.1-flash-uncensored
-            name: DeepSeek V4.1 Flash 1214 Abliterated
+            name: "DeepSeek V4.1 Flash 1214 Abliterated"
             input: [text]
             contextWindow: 1048576
             maxTokens: 131072
           - id: deepseek-v4.1-flash-1214
-            name: DeepSeek V4.1 Flash 1214
+            name: "DeepSeek V4.1 Flash 1214"
             input: [text]
             contextWindow: 1048576
             maxTokens: 131072
           - id: qwen4-35b-uncensored
-            name: Qwen4 35B Uncensored
+            name: "Qwen4 35B Uncensored"
             input: [text]
             contextWindow: 1048576
             maxTokens: 131072
           - id: glm-5.3-flash-uncensored
-            name: GLM 5.3 Flash Uncensored
+            name: "GLM 5.3 Flash Uncensored"
+            input: [text]
+            contextWindow: 1048576
+            maxTokens: 131072
+          - id: glm-5.4-uncensored
+            name: "GLM 5.4 Uncensored"
             input: [text]
             contextWindow: 1048576
             maxTokens: 131072
           - id: kimi-k3.1-pro-uncensored
-            name: Kimi K3.1 Pro Uncensored
+            name: "Kimi K3.1 Pro Uncensored"
             input: [text]
             contextWindow: 655360
             maxTokens: 131072
           - id: kimi-k3.1-pro
-            name: Kimi K3.1 Pro
+            name: "Kimi K3.1 Pro"
             input: [text]
             contextWindow: 1048576
             maxTokens: 131072
