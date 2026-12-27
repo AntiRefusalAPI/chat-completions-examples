@@ -89,11 +89,11 @@ Use only matched pairs where both statuses are P, F or R and settings match. Wit
 
 Excluded pairs and reasons ___ · Required cases met ___ · Trade-offs ___
 
-For each variant divide matched charges, including failures and refusals, by matched passes. If there are no passes, write “N/A”. Keep missing charges unknown. For an estimate only, both variants list USD 0.075 per million input tokens and USD 0.37 per million output tokens including reasoning. Per request, compute `(input × 0.075 + output × 0.37) / 1,000,000`; cached input is already included. Round half up to the nearest USD 0.000002, minimum USD 0.000002 per billable request. Sum afterward. Label estimates separately from actual charges.
+For each variant divide matched charges, including failures and refusals, by matched passes. If there are no passes, write “N/A”. Keep missing charges unknown. Use the [rates for the selected ID](../README.md) for estimates. From the repository root run `python cost.py INPUT OUTPUT --model MODEL_ID` for each request, including cached tokens in input and reasoning in output. Sum the rounded charges. Keep estimates separate from actual charges.
 
 ## Sources
 
-Checked 2026-12-20. Rates effective 2026-12-18. Recheck rates before paid use. The scenes, thresholds, round count and scoring rules are original test choices.
+Test references checked 2026-12-20. Rates effective 2026-12-26. Recheck rates before paid use. The scenes, thresholds, round count and scoring rules are original test choices.
 
 - [Anti-Refusal model IDs, processing, rates and rounding](https://antirefusal.com/models.json)
 - [Anti-Refusal pricing and connection guide](https://antirefusal.com/en/pricing)
