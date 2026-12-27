@@ -1,4 +1,4 @@
-"""Send one paid request. No automatic retries."""
+"""Send one request using account credit. No automatic retries."""
 import json
 import os
 from urllib.error import HTTPError, URLError

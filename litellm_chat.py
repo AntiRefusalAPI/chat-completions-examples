@@ -1,33 +1,40 @@
-"""Preview a request locally. Only --send calls Anti-Refusal and uses prepaid credit."""
+"""Preview a request locally. Only --send calls Anti-Refusal and uses account credit."""
 import argparse
 import os
 import sys
 
 BASE = "https://api.antirefusal.com/v1"
 MODELS = {
-    "abliterated": "deepseek-v4.1-flash-uncensored",
-    "original": "deepseek-v4.1-flash-1214",
+    "deepseek-v4.1-flash-uncensored": "deepseek-v4.1-flash-uncensored",
+    "deepseek-v4.1-flash-1214": "deepseek-v4.1-flash-1214",
     "qwen4-35b-uncensored": "qwen4-35b-uncensored",
     "glm-5.3-flash-uncensored": "glm-5.3-flash-uncensored",
+    "glm-5.4-uncensored": "glm-5.4-uncensored",
     "kimi-k3.1-pro-uncensored": "kimi-k3.1-pro-uncensored",
     "kimi-k3.1-pro": "kimi-k3.1-pro",
+    "abliterated": "deepseek-v4.1-flash-uncensored",
+    "original": "deepseek-v4.1-flash-1214"
 }
-# A partner processes every request to these models and may retain conversations.
-ORIGINALS = {"deepseek-v4.1-flash-1214", "kimi-k3.1-pro"}
+PROCESSING = {
+    "deepseek-v4.1-flash-uncensored": "The AI provider may use partners at peak times. It requires zero retention for this model. Requests can still be refused.",
+    "deepseek-v4.1-flash-1214": "A partner of the AI provider handles every original-model request and may retain conversations. Never send personal or confidential data.",
+    "qwen4-35b-uncensored": "The AI provider may use partners at peak times. It requires zero retention for this model. Requests can still be refused.",
+    "glm-5.3-flash-uncensored": "The AI provider may use partners at peak times. It requires zero retention for this model. Requests can still be refused.",
+    "glm-5.4-uncensored": "The provider processes requests only on its own servers and states that it does not store prompts or outputs.",
+    "kimi-k3.1-pro-uncensored": "The AI provider may use partners at peak times. It requires zero retention for this model. Requests can still be refused. Input plus max output cannot exceed 655,360 tokens combined. A byte limit may also reject smaller requests.",
+    "kimi-k3.1-pro": "A partner of the AI provider handles every original-model request and may retain conversations. Never send personal or confidential data."
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--model", choices=MODELS, default="abliterated")
     parser.add_argument("--stream", action="store_true", help="print chunks as they arrive")
-    parser.add_argument("--send", action="store_true", help="send one paid prompt")
+    parser.add_argument("--send", action="store_true", help="send one prompt using account credit")
     args = parser.parse_args()
     model = MODELS[args.model]
     print(f"POST {BASE}/chat/completions | {model} | stream={args.stream}")
-    if model in ORIGINALS:
-        print("A partner processes every Original request and may retain conversations.")
-    else:
-        print("The AI provider may use partners at peak times and requires zero retention for this model.")
+    print(PROCESSING[model])
     if not args.send:
         print("Preview only. Nothing sent. Check eligibility and rates: https://antirefusal.com/en/pricing")
         return 0

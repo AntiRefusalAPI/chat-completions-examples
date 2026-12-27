@@ -39,6 +39,13 @@
             "output": 131072
           }
         },
+        "glm-5.4-uncensored": {
+          "name": "GLM 5.4 Uncensored",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
         "kimi-k3.1-pro-uncensored": {
           "name": "Kimi K3.1 Pro Uncensored",
           "limit": {

@@ -9,5 +9,6 @@ providers:
       - deepseek-v4.1-flash-1214
       - qwen4-35b-uncensored
       - glm-5.3-flash-uncensored
+      - glm-5.4-uncensored
       - kimi-k3.1-pro-uncensored
       - kimi-k3.1-pro

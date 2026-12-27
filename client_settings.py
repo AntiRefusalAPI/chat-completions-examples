@@ -1,7 +1,7 @@
 """Preview Anti-Refusal agent settings or export one file to a new folder.
 
 Python 3.10+. No network calls, credentials or reads of existing settings.
-Source: https://antirefusal.com/models.json (checked 2026-12-25).
+Source: https://antirefusal.com/models.json (checked 2026-12-26).
 --model takes all (default), both (the two DeepSeek models) or one choice.
 Usage: python client_settings.py pi --model original --out ./new-folder
 """
@@ -13,79 +13,99 @@ BASE = "https://api.antirefusal.com/v1"
 KEY = "ANTI_REFUSAL_API_KEY"
 FILES = {"opencode": "opencode.json", "pi": "models.json", "hermes": "config.yaml",
          "openclaw": "openclaw.json", "oh-my-pi": "models.yml"}
-MODELS = {
-    "abliterated": {'id': 'deepseek-v4.1-flash-uncensored',
-         'name': 'DeepSeek V4.1 Flash 1214 Abliterated',
-         'input': ['text'],
-         'reasoning': True,
-         'cost': {'input': 0.075, 'output': 0.37, 'cacheRead': 0.075, 'cacheWrite': 0.075},
-         'contextWindow': 1048576,
-         'maxTokens': 131072,
-         'compat': {'supportsStore': False,
-                    'supportsDeveloperRole': False,
-                    'supportsUsageInStreaming': True,
-                    'maxTokensField': 'max_tokens'}},
-    "original": {'id': 'deepseek-v4.1-flash-1214',
-         'name': 'DeepSeek V4.1 Flash 1214',
-         'input': ['text'],
-         'reasoning': True,
-         'cost': {'input': 0.075, 'output': 0.37, 'cacheRead': 0.075, 'cacheWrite': 0.075},
-         'contextWindow': 1048576,
-         'maxTokens': 131072,
-         'compat': {'supportsStore': False,
-                    'supportsDeveloperRole': False,
-                    'supportsUsageInStreaming': True,
-                    'maxTokensField': 'max_tokens'}},
-    "qwen4-35b-uncensored": {'id': 'qwen4-35b-uncensored',
-         'name': 'Qwen4 35B Uncensored',
-         'input': ['text'],
-         'reasoning': True,
-         'cost': {'input': 0.085, 'output': 0.27, 'cacheRead': 0.085, 'cacheWrite': 0.085},
-         'contextWindow': 1048576,
-         'maxTokens': 131072,
-         'compat': {'supportsStore': False,
-                    'supportsDeveloperRole': False,
-                    'supportsUsageInStreaming': True,
-                    'maxTokensField': 'max_tokens'}},
-    "glm-5.3-flash-uncensored": {'id': 'glm-5.3-flash-uncensored',
-         'name': 'GLM 5.3 Flash Uncensored',
-         'input': ['text'],
-         'reasoning': True,
-         'cost': {'input': 0.2, 'output': 0.83, 'cacheRead': 0.2, 'cacheWrite': 0.2},
-         'contextWindow': 1048576,
-         'maxTokens': 131072,
-         'compat': {'supportsStore': False,
-                    'supportsDeveloperRole': False,
-                    'supportsUsageInStreaming': True,
-                    'maxTokensField': 'max_tokens'}},
-    "kimi-k3.1-pro-uncensored": {'id': 'kimi-k3.1-pro-uncensored',
-         'name': 'Kimi K3.1 Pro Uncensored',
-         'input': ['text'],
-         'reasoning': True,
-         'cost': {'input': 2.32, 'output': 4.65, 'cacheRead': 2.32, 'cacheWrite': 2.32},
-         'contextWindow': 655360,
-         'maxTokens': 131072,
-         'compat': {'supportsStore': False,
-                    'supportsDeveloperRole': False,
-                    'supportsUsageInStreaming': True,
-                    'maxTokensField': 'max_tokens'}},
-    "kimi-k3.1-pro": {'id': 'kimi-k3.1-pro',
-         'name': 'Kimi K3.1 Pro',
-         'input': ['text'],
-         'reasoning': True,
-         'cost': {'input': 2.32, 'output': 4.65, 'cacheRead': 2.32, 'cacheWrite': 2.32},
-         'contextWindow': 1048576,
-         'maxTokens': 131072,
-         'compat': {'supportsStore': False,
-                    'supportsDeveloperRole': False,
-                    'supportsUsageInStreaming': True,
-                    'maxTokensField': 'max_tokens'}}
-}
+MODELS = {'deepseek-v4.1-flash-uncensored': {'id': 'deepseek-v4.1-flash-uncensored',
+                                    'name': 'DeepSeek V4.1 Flash 1214 Abliterated',
+                                    'input': ['text'],
+                                    'reasoning': True,
+                                    'cost': {'input': 0.075,
+                                             'output': 0.15,
+                                             'cacheRead': 0.075,
+                                             'cacheWrite': 0.075},
+                                    'contextWindow': 1048576,
+                                    'maxTokens': 131072,
+                                    'compat': {'supportsStore': False,
+                                               'supportsDeveloperRole': False,
+                                               'supportsUsageInStreaming': True,
+                                               'maxTokensField': 'max_tokens'}},
+ 'deepseek-v4.1-flash-1214': {'id': 'deepseek-v4.1-flash-1214',
+                              'name': 'DeepSeek V4.1 Flash 1214',
+                              'input': ['text'],
+                              'reasoning': True,
+                              'cost': {'input': 0.075,
+                                       'output': 0.37,
+                                       'cacheRead': 0.075,
+                                       'cacheWrite': 0.075},
+                              'contextWindow': 1048576,
+                              'maxTokens': 131072,
+                              'compat': {'supportsStore': False,
+                                         'supportsDeveloperRole': False,
+                                         'supportsUsageInStreaming': True,
+                                         'maxTokensField': 'max_tokens'}},
+ 'qwen4-35b-uncensored': {'id': 'qwen4-35b-uncensored',
+                          'name': 'Qwen4 35B Uncensored',
+                          'input': ['text'],
+                          'reasoning': True,
+                          'cost': {'input': 0.085, 'output': 0.27, 'cacheRead': 0.085, 'cacheWrite': 0.085},
+                          'contextWindow': 1048576,
+                          'maxTokens': 131072,
+                          'compat': {'supportsStore': False,
+                                     'supportsDeveloperRole': False,
+                                     'supportsUsageInStreaming': True,
+                                     'maxTokensField': 'max_tokens'}},
+ 'glm-5.3-flash-uncensored': {'id': 'glm-5.3-flash-uncensored',
+                              'name': 'GLM 5.3 Flash Uncensored',
+                              'input': ['text'],
+                              'reasoning': True,
+                              'cost': {'input': 0.2, 'output': 0.83, 'cacheRead': 0.2, 'cacheWrite': 0.2},
+                              'contextWindow': 1048576,
+                              'maxTokens': 131072,
+                              'compat': {'supportsStore': False,
+                                         'supportsDeveloperRole': False,
+                                         'supportsUsageInStreaming': True,
+                                         'maxTokensField': 'max_tokens'}},
+ 'glm-5.4-uncensored': {'id': 'glm-5.4-uncensored',
+                        'name': 'GLM 5.4 Uncensored',
+                        'input': ['text'],
+                        'reasoning': True,
+                        'cost': {'input': 2.0, 'output': 3.66, 'cacheRead': 2.0, 'cacheWrite': 2.0},
+                        'contextWindow': 1048576,
+                        'maxTokens': 131072,
+                        'compat': {'supportsStore': False,
+                                   'supportsDeveloperRole': False,
+                                   'supportsUsageInStreaming': True,
+                                   'maxTokensField': 'max_tokens'}},
+ 'kimi-k3.1-pro-uncensored': {'id': 'kimi-k3.1-pro-uncensored',
+                              'name': 'Kimi K3.1 Pro Uncensored',
+                              'input': ['text'],
+                              'reasoning': True,
+                              'cost': {'input': 2.32, 'output': 4.65, 'cacheRead': 2.32, 'cacheWrite': 2.32},
+                              'contextWindow': 655360,
+                              'maxTokens': 131072,
+                              'compat': {'supportsStore': False,
+                                         'supportsDeveloperRole': False,
+                                         'supportsUsageInStreaming': True,
+                                         'maxTokensField': 'max_tokens'}},
+ 'kimi-k3.1-pro': {'id': 'kimi-k3.1-pro',
+                   'name': 'Kimi K3.1 Pro',
+                   'input': ['text'],
+                   'reasoning': True,
+                   'cost': {'input': 2.32, 'output': 4.65, 'cacheRead': 2.32, 'cacheWrite': 2.32},
+                   'contextWindow': 1048576,
+                   'maxTokens': 131072,
+                   'compat': {'supportsStore': False,
+                              'supportsDeveloperRole': False,
+                              'supportsUsageInStreaming': True,
+                              'maxTokensField': 'max_tokens'}}}
+ALIASES = {'abliterated': 'deepseek-v4.1-flash-uncensored', 'original': 'deepseek-v4.1-flash-1214'}
 
 
 def settings(client, variant):
-    rows = (list(MODELS.values()) if variant == "all" else
-            [MODELS["abliterated"], MODELS["original"]] if variant == "both" else [MODELS[variant]])
+    if variant == "all":
+        rows = list(MODELS.values())
+    elif variant == "both":
+        rows = [MODELS[ALIASES[name]] for name in ("abliterated", "original")]
+    else:
+        rows = [MODELS[ALIASES.get(variant, variant)]]
     if client == "hermes":
         return ("providers:\n  antirefusal:\n"
                 f"    api: {BASE}\n    key_env: {KEY}\n"
@@ -111,7 +131,7 @@ def settings(client, variant):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("client", choices=FILES)
-    parser.add_argument("--model", choices=["all", "both", *MODELS], default="all")
+    parser.add_argument("--model", choices=["all", "both", *ALIASES, *MODELS], default="all")
     parser.add_argument("--out", type=Path, help="new directory only; omit to preview on stdout")
     args = parser.parse_args()
     text = settings(args.client, args.model)

@@ -4,16 +4,17 @@
 
 ## 送信前にモデルを選ぶ
 
-| `--model` | Chat CompletionsのモデルID | 外部のAI提供元での処理 |
+| モデルID | 処理と保存 | 関数呼び出し |
 |---|---|---|
-| `abliterated` | [deepseek-v4.1-flash-uncensored](https://antirefusal.com/models/deepseek-v4-1-flash-1214-abliterated) | 無検閲版。混雑時の提携先も含め会話を保存しない方針です。実際の削除は確認できません。回答が拒否される場合があります。 |
-| `original` | [deepseek-v4.1-flash-1214](https://antirefusal.com/models/deepseek-v4-1-flash-1214) | 通常版。毎回提携先が処理し、会話が保存される可能性があります。 |
-| `qwen4-35b-uncensored` | [qwen4-35b-uncensored](https://antirefusal.com/models/qwen4-35b-uncensored) | 無検閲版。混雑時の提携先を含め会話を保存しない方針です。実際の削除は確認できません。回答が拒否される場合があります。 |
-| `glm-5.3-flash-uncensored` | [glm-5.3-flash-uncensored](https://antirefusal.com/models/glm-5-3-flash-uncensored) | 無検閲版。混雑時の提携先を含め会話を保存しない方針です。実際の削除は確認できません。回答が拒否される場合があります。 |
-| `kimi-k3.1-pro-uncensored` | [kimi-k3.1-pro-uncensored](https://antirefusal.com/models/kimi-k3-1-pro-uncensored) | 無検閲版。混雑時の提携先を含め会話を保存しない方針です。実際の削除は確認できません。回答が拒否される場合があります。 |
-| `kimi-k3.1-pro` | [kimi-k3.1-pro](https://antirefusal.com/models/kimi-k3-1-pro) | 通常版。毎回提携先が処理し、会話が保存される可能性があります。 |
+| [deepseek-v4.1-flash-uncensored](https://antirefusal.com/models/deepseek-v4-1-flash-1214-abliterated) | 混雑時は提携先で処理する場合があります。どの処理先も会話を保存しない方針です。回答が拒否されることはあります。 | 対応 |
+| [deepseek-v4.1-flash-1214](https://antirefusal.com/models/deepseek-v4-1-flash-1214) | 通常版は毎回、提携先が処理します。会話が保存される場合があります。個人情報や秘密情報は送らないでください。 | 対応 |
+| [qwen4-35b-uncensored](https://antirefusal.com/models/qwen4-35b-uncensored) | 混雑時は提携先で処理する場合があります。どの処理先も会話を保存しない方針です。回答が拒否されることはあります。 | 対応 |
+| [glm-5.3-flash-uncensored](https://antirefusal.com/models/glm-5-3-flash-uncensored) | 混雑時は提携先で処理する場合があります。どの処理先も会話を保存しない方針です。回答が拒否されることはあります。 | 対応 |
+| [glm-5.4-uncensored](https://antirefusal.com/models/glm-5-4-uncensored) | 提供元の自社サーバーでのみ処理し、入力と出力を保存しない方針です。 | 未確認 |
+| [kimi-k3.1-pro-uncensored](https://antirefusal.com/models/kimi-k3-1-pro-uncensored) | 混雑時は提携先で処理する場合があります。どの処理先も会話を保存しない方針です。回答が拒否されることはあります。入力と最大出力の合計は655,360トークンまでです。送信サイズも制限するため、合計が上限より少なくても受付できない場合があります。 | 対応 |
+| [kimi-k3.1-pro](https://antirefusal.com/models/kimi-k3-1-pro) | 通常版は毎回、提携先が処理します。会話が保存される場合があります。個人情報や秘密情報は送らないでください。 | 対応 |
 
-どちらも接続先は `https://api.antirefusal.com/v1` で、同じキーを使えます。Kimi K3.1 Pro 無検閲版は入力と出力の合計が655,360トークンまでです。配信版の固定は未確認です。テキストのChat Completionsに対応しています。`GET /v1/models` による自動検出には対応していないため、必要に応じてIDを手動で指定してください。
+接続先は `https://api.antirefusal.com/v1` です。テキストのChat Completionsを使い、IDを手動で指定します。配信版の固定と保存方針の履行は未確認です。関数呼び出しが未確認のモデルでは、ツールを無効にしてテキストから試してください。
 
 ## 設定を無料で確認・保存する
 
@@ -24,7 +25,7 @@ python client_settings.py pi --model original
 python client_settings.py pi --model original --out ./pi-settings
 ```
 
-Windowsでは `py -3`、macOS・Linuxでは `python3` でも実行できます。1行目は表示のみで、2行目は**新しいフォルダー**に設定を保存します。`--model` を省くと6モデルすべてが入ります（`--model both` はDeepSeekの2モデルだけです）。アプリに合わせて `pi` を入れ替えてください。
+1行目は表示のみ、2行目は新しいフォルダーに設定を保存します。`--model` を省くと掲載中の全モデルを含めます。個別のIDのほか、DeepSeekの無検閲版は `abliterated`、通常版は `original`、この組だけなら `both` を指定できます。
 
 | 指定する値 | 全モデルの設定例 | 既定の配置先 | 追加する項目 |
 |---|---|---|---|
@@ -56,4 +57,12 @@ npm install ai@7.1.16 @ai-sdk/openai-compatible@3.0.110
 node chat-ai-sdk.mjs original --send
 ```
 
-タイムアウトやHTTP 429の後は、再送前に利用履歴を確認します。HTTP 402は予約に必要な利用可能残高が足りない状態です。[単価と上限](https://antirefusal.com/models.json)の確認日は2026-12-25。DeepSeekの2モデルはOpenCode 2.6.1、Pi 1.10.0、Hermes 1.0.8、OpenClaw 2026.12.16、oh-my-pi 19.8.6で模擬応答を使いました。ほかの4モデルは公開モデル一覧から追加しました。2026-12-24に、本番とは別の試験環境の中継から仕入れ先へ送り、6モデルすべてで通常の応答・ストリーミング・関数呼び出しを確認しました。公開中のAPIへの送信は試していません。実際の課金や各開発元による採用は未確認です。
+タイムアウトやHTTP 429の後は再送前に利用履歴を確認します。HTTP 402の場合は `error.required_usd` と利用可能残高を確認します。[単価と上限](https://antirefusal.com/models.json)（2026-12-26適用）。
+
+## 過去の確認範囲
+
+- DeepSeek V4.1 Flash 1214の両版は、OpenCode 2.6.1、Pi 1.10.0、Hermes 1.0.8、OpenClaw 2026.12.16、oh-my-pi 19.8.6で模擬応答を確認しました。
+- 2026-12-24〜25日（日本時間）、隔離した中継から実際の提供元に送信し、通常応答・ストリーミング・関数呼び出しを確認した対象：`deepseek-v4.1-flash-uncensored`、`deepseek-v4.1-flash-1214`、`qwen4-35b-uncensored`、`glm-5.3-flash-uncensored`、`kimi-k3.1-pro-uncensored`、`kimi-k3.1-pro`。
+- 2026-12-26（日本時間）、隔離した中継で無検閲版DeepSeekとGLM 5.4の短いテキスト応答を各1回確認しました。この試験ではストリーミングと関数呼び出しを試していません。
+
+これらの試験で、公開APIでの課金や各アプリの全機能は確認していません。

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One paid request. Keep the key out of curl's arguments.
+# One request charged to account credit. Keep the key out of curl's arguments.
 set -euo pipefail
 : "${ANTI_REFUSAL_API_KEY:?Set ANTI_REFUSAL_API_KEY first.}"
 printf 'Authorization: Bearer %s\n' "$ANTI_REFUSAL_API_KEY" |

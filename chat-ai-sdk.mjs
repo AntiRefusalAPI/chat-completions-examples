@@ -1,12 +1,15 @@
-// Node.js 24+. Run without flags to preview. Only --send uses prepaid credit.
-// https://antirefusal.com/en/docs · checked 2026-12-25
+// Node.js 24+. Run without flags to preview. Only --send uses account credit.
+// https://antirefusal.com/en/docs · checked 2026-12-26
 const variants = {
-  abliterated: "deepseek-v4.1-flash-uncensored",
-  original: "deepseek-v4.1-flash-1214",
+  "deepseek-v4.1-flash-uncensored": "deepseek-v4.1-flash-uncensored",
+  "deepseek-v4.1-flash-1214": "deepseek-v4.1-flash-1214",
   "qwen4-35b-uncensored": "qwen4-35b-uncensored",
   "glm-5.3-flash-uncensored": "glm-5.3-flash-uncensored",
+  "glm-5.4-uncensored": "glm-5.4-uncensored",
   "kimi-k3.1-pro-uncensored": "kimi-k3.1-pro-uncensored",
   "kimi-k3.1-pro": "kimi-k3.1-pro",
+  "abliterated": "deepseek-v4.1-flash-uncensored",
+  "original": "deepseek-v4.1-flash-1214"
 };
 const [variant, action, ...other] = process.argv.slice(2);
 if (!Object.hasOwn(variants, variant) || other.length || (action !== undefined && action !== "--send")) {

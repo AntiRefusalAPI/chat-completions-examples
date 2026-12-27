@@ -1,4 +1,4 @@
-// One paid request using Node's built-in fetch. No automatic retries.
+// One request charged to account credit using Node's built-in fetch. No automatic retries.
 const key = process.env.ANTI_REFUSAL_API_KEY;
 if (!key) {
   console.error("Set ANTI_REFUSAL_API_KEY first.");

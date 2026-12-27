@@ -4,16 +4,17 @@
 
 ## Choose a model before sending
 
-| `--model` | Chat Completions model ID | Processing by the external AI provider |
+| Model ID | Processing and retention | Function calling |
 |---|---|---|
-| `abliterated` | [deepseek-v4.1-flash-uncensored](https://antirefusal.com/en/models/deepseek-v4-1-flash-1214-abliterated) | Tuned for fewer refusals. The provider requires zero retention, including when partners help at peak times. Deletion is unverified. Refusals remain possible. |
-| `original` | [deepseek-v4.1-flash-1214](https://antirefusal.com/en/models/deepseek-v4-1-flash-1214) | A partner handles every request and may retain conversations. |
-| `qwen4-35b-uncensored` | [qwen4-35b-uncensored](https://antirefusal.com/en/models/qwen4-35b-uncensored) | Tuned for fewer refusals. The provider requires zero retention, including when partners help at peak times. Deletion is unverified. Refusals remain possible. |
-| `glm-5.3-flash-uncensored` | [glm-5.3-flash-uncensored](https://antirefusal.com/en/models/glm-5-3-flash-uncensored) | Tuned for fewer refusals. The provider requires zero retention, including when partners help at peak times. Deletion is unverified. Refusals remain possible. |
-| `kimi-k3.1-pro-uncensored` | [kimi-k3.1-pro-uncensored](https://antirefusal.com/en/models/kimi-k3-1-pro-uncensored) | Tuned for fewer refusals. The provider requires zero retention, including when partners help at peak times. Deletion is unverified. Refusals remain possible. |
-| `kimi-k3.1-pro` | [kimi-k3.1-pro](https://antirefusal.com/en/models/kimi-k3-1-pro) | A partner handles every request and may retain conversations. |
+| [deepseek-v4.1-flash-uncensored](https://antirefusal.com/en/models/deepseek-v4-1-flash-1214-abliterated) | The AI provider may use partners at peak times. It requires zero retention for this model. Requests can still be refused. | Supported |
+| [deepseek-v4.1-flash-1214](https://antirefusal.com/en/models/deepseek-v4-1-flash-1214) | A partner of the AI provider handles every original-model request and may retain conversations. Never send personal or confidential data. | Supported |
+| [qwen4-35b-uncensored](https://antirefusal.com/en/models/qwen4-35b-uncensored) | The AI provider may use partners at peak times. It requires zero retention for this model. Requests can still be refused. | Supported |
+| [glm-5.3-flash-uncensored](https://antirefusal.com/en/models/glm-5-3-flash-uncensored) | The AI provider may use partners at peak times. It requires zero retention for this model. Requests can still be refused. | Supported |
+| [glm-5.4-uncensored](https://antirefusal.com/en/models/glm-5-4-uncensored) | The provider processes requests only on its own servers and states that it does not store prompts or outputs. | Unconfirmed |
+| [kimi-k3.1-pro-uncensored](https://antirefusal.com/en/models/kimi-k3-1-pro-uncensored) | The AI provider may use partners at peak times. It requires zero retention for this model. Requests can still be refused. Input plus max output cannot exceed 655,360 tokens combined. A byte limit may also reject smaller requests. | Supported |
+| [kimi-k3.1-pro](https://antirefusal.com/en/models/kimi-k3-1-pro) | A partner of the AI provider handles every original-model request and may retain conversations. Never send personal or confidential data. | Supported |
 
-Both use `https://api.antirefusal.com/v1` and the same key. Kimi K3.1 Pro Uncensored accepts at most 655,360 tokens of input plus output. Version pinning is unconfirmed. Only text Chat Completions is supported. Enter an ID manually if your client tries to discover models with `GET /v1/models`.
+Use `https://api.antirefusal.com/v1` for text Chat Completions. Enter the model ID manually. Version pinning and compliance with the stated retention policies are unverified. If function calling is unconfirmed, disable tools and try text first.
 
 ## Preview and export offline
 
@@ -24,7 +25,7 @@ python client_settings.py pi --model original
 python client_settings.py pi --model original --out ./pi-settings
 ```
 
-Use `py -3` on Windows or `python3` on macOS or Linux if needed. The second command needs a **new** directory. To include all six models, omit `--model` (`--model both` keeps only the two DeepSeek models). Replace `pi` with one of these choices:
+The first command previews the settings. The second requires a new directory. Omit `--model` for the full catalog, or pass a model ID. Legacy shortcuts: `abliterated` and `original` select the respective DeepSeek V4.1 Flash 1214 variants; `both` selects this pair.
 
 | Argument | Example with all IDs | Default destination | Entry to merge |
 |---|---|---|---|
@@ -56,4 +57,12 @@ npm install ai@7.1.16 @ai-sdk/openai-compatible@3.0.110
 node chat-ai-sdk.mjs original --send
 ```
 
-Check usage history before retrying, especially after a timeout or HTTP 429. HTTP 402 means the available balance is insufficient for the reservation. See [model data](https://antirefusal.com/models.json) for rates and limits. The settings are a snapshot checked 2026-12-25. Validation of the two DeepSeek IDs used simulated replies with OpenCode 2.6.1, Pi 1.10.0, Hermes 1.0.8, OpenClaw 2026.12.16 and oh-my-pi 19.8.6. The four other models were added from the published model list. On 2026-12-24, each of the six models answered a normal, a streaming and a function-call request sent through an isolated test copy of our gateway to our provider. The public API was not used in that test. This does not verify live billing or imply upstream endorsement.
+Check usage history before retrying after a timeout or HTTP 429. For HTTP 402, compare `error.required_usd` with available credit. [Rates and limits](https://antirefusal.com/models.json), effective 2026-12-26.
+
+## Scope of earlier checks
+
+- Both DeepSeek V4.1 Flash 1214 variants used simulated replies with OpenCode 2.6.1, Pi 1.10.0, Hermes 1.0.8, OpenClaw 2026.12.16 and oh-my-pi 19.8.6.
+- On December 24–25, 2026 (JST), an isolated gateway received regular, streaming and function-call responses from the provider for these IDs: `deepseek-v4.1-flash-uncensored`, `deepseek-v4.1-flash-1214`, `qwen4-35b-uncensored`, `glm-5.3-flash-uncensored`, `kimi-k3.1-pro-uncensored`, `kimi-k3.1-pro`.
+- On December 26, 2026 (JST), an isolated gateway received one short text reply each from DeepSeek Abliterated and GLM 5.4 Uncensored. That check did not cover streaming or function calling.
+
+These tests did not verify public API billing or every client feature.

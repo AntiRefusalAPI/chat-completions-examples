@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Anti-Refusal API",
-    "version": "2026-12-25",
-    "description": "Prepaid text Chat Completions for individual developers. Requests use paid balance. No personal or confidential data. Check eligibility, model-specific processing and retention before use. Model version pinning is unconfirmed. This document describes the supported subset.",
+    "version": "2026-12-26",
+    "description": "Prepaid text Chat Completions for individual developers. Requests use unexpired trial credit first, then purchased credit. See [trial conditions](https://antirefusal.com/en/trial-terms) for eligibility and availability. No personal or confidential data. Check eligibility, model-specific processing and retention before use. Model version pinning is unconfirmed. This document describes the supported subset.",
     "termsOfService": "https://antirefusal.com/en/terms",
     "x-logo": {
       "url": "https://antirefusal.com/mark.svg"
@@ -26,8 +26,8 @@
     "/chat/completions": {
       "post": {
         "operationId": "createChatCompletion",
-        "summary": "Send a paid text chat request",
-        "description": "Send JSON up to 8 MiB. Use one output limit at most. No best_of. Model-specific rates and handling: https://antirefusal.com/models.json",
+        "summary": "Send a text chat request",
+        "description": "Before the first top-up, trial requests are limited to `deepseek-v4.1-flash-uncensored`, a text-only JSON body of up to 256 KB (262,144 bytes) and 8,192 output tokens. The reservation depends on request size and the output limit. After a top-up is credited, the trial restrictions are lifted. Send JSON up to 8 MiB, subject to model limits. Use one output limit at most. No best_of. Model-specific rates and handling: https://antirefusal.com/models.json",
         "requestBody": {
           "required": true,
           "content": {
@@ -75,7 +75,7 @@
             }
           },
           "402": {
-            "description": "Insufficient available credit for this reservation. Check error.required_usd when present.",
+            "description": "Insufficient available credit for this reservation. Check error.required_usd when present. Trial credit can be exhausted, expired or insufficient (trial_ended).",
             "content": {
               "application/json": {
                 "schema": {
@@ -85,7 +85,7 @@
             }
           },
           "403": {
-            "description": "Payment review, access restriction, or model terms not yet accepted (catalog_consent_required).",
+            "description": "Payment review, access restriction, or model terms not yet accepted (catalog_consent_required). The selected model may be outside the trial (trial_model).",
             "content": {
               "application/json": {
                 "schema": {
@@ -123,6 +123,16 @@
                 }
               }
             }
+          },
+          "413": {
+            "description": "The trial body exceeds the byte limit or contains non-text input (trial_size).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -146,6 +156,7 @@
               "deepseek-v4.1-flash-1214",
               "qwen4-35b-uncensored",
               "glm-5.3-flash-uncensored",
+              "glm-5.4-uncensored",
               "kimi-k3.1-pro-uncensored",
               "kimi-k3.1-pro"
             ]
@@ -173,13 +184,13 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 131072,
-            "description": "Maximum 131072. For kimi-k3.1-pro-uncensored, the request size in UTF-8 bytes, plus 256 per message and tool (plus 256 once) and the output limit, must not exceed 655360."
+            "description": "Before the first top-up, trial output is capped at 8,192 tokens even if the limit is omitted or a higher valid limit is requested. After a top-up, the selected model's output limit applies. For kimi-k3.1-pro-uncensored, the request size in UTF-8 bytes, plus 256 per message and tool (plus 256 once) and the output limit, must not exceed 655360."
           },
           "max_completion_tokens": {
             "type": "integer",
             "minimum": 1,
             "maximum": 131072,
-            "description": "Maximum 131072. For kimi-k3.1-pro-uncensored, the request size in UTF-8 bytes, plus 256 per message and tool (plus 256 once) and the output limit, must not exceed 655360."
+            "description": "Before the first top-up, trial output is capped at 8,192 tokens even if the limit is omitted or a higher valid limit is requested. After a top-up, the selected model's output limit applies. For kimi-k3.1-pro-uncensored, the request size in UTF-8 bytes, plus 256 per message and tool (plus 256 once) and the output limit, must not exceed 655360."
           },
           "n": {
             "type": "integer",

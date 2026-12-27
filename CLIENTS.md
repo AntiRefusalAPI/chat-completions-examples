@@ -30,22 +30,15 @@ Each linked guide includes an example and a link to the client documentation. Go
 
 The four component checks used upstream routing code with test substitutes for application state. They did not exercise the full desktop or web interface, persistence, proxy settings, or account permissions. No request in these tests reached a live model or incurred API charges. The tests do not establish support for tool execution, multimodal input, every client feature or later versions.
 
-## Check two costs without a connection
+## Reproduce the cost examples offline
 
-In **Compare costs**, use the example plan: $0.10 per million fresh input tokens, $0.02 per million cached input tokens and $0.40 per million output tokens. Leave its rounding and minimum at zero. For 100,000 input and 1,000 output tokens:
+In [the offline tools](anti-refusal-tools.html), select `deepseek-v4.1-flash-uncensored`. With 100,000 input and 1,000 output tokens, **Compare costs** gives **$0.007650** for Anti-Refusal. The comparison plan is fictional.
 
-| Cached tokens included in input | Anti-Refusal | Fictional plan |
-|---:|---:|---:|
-| 0 | $0.007870 | $0.010400 |
-| 31,625 | $0.007870 | $0.007870 |
-| 31,626 | $0.007870 | $0.00786992 |
-| 50,000 | $0.007870 | $0.006400 |
-
-In **OpenCode cost**, choose **Add retry example** and remove the original example row. The two remaining calls each have 101,905 input tokens and 10 output tokens. Each costs $0.007646 after rounding, for a total of **$0.015292**. You can also run the following two checks in the repository:
+In **OpenCode cost**, choose **Add retry example** and remove the original example row. Each remaining call costs **$0.007644**, or **$0.015288** total after rounding each request.
 
 ```sh
-python cost.py 101905 10 --cached 101760
-python cost.py 101905 10 --cached 101888
+python cost.py 101905 10 --cached 101760 --model deepseek-v4.1-flash-uncensored
+python cost.py 101905 10 --cached 101888 --model deepseek-v4.1-flash-uncensored
 ```
 
-These are estimates at [December 18, 2026 rates](https://antirefusal.com/models.json) using [synthetic replay counts](https://antirefusal.com/en/benchmarks). The offline file has no automatic updates. Check [current pricing, usage limits and data handling](https://antirefusal.com/en/pricing) before using a paid endpoint. A partner handles each Original request and may retain conversations. Keep personal and confidential information out of both variants.
+These are estimates at [rates effective 2026-12-26](https://antirefusal.com/models.json) using [synthetic replay counts](https://antirefusal.com/en/benchmarks). The earlier connection checks above cover only the stated versions and test IDs. Check [current pricing, limits and data handling](https://antirefusal.com/en/pricing) before paid use.

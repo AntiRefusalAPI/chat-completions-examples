@@ -1,14 +1,15 @@
-"""Estimate one request at https://antirefusal.com/en/pricing (2026-12-25)."""
+"""Estimate one request at https://antirefusal.com/en/pricing (2026-12-26)."""
 import argparse
 from decimal import Decimal
 
 
 # Nano-USD per token: (input, output).
 RATES = {
-    "deepseek-v4.1-flash-uncensored": (75, 370),
+    "deepseek-v4.1-flash-uncensored": (75, 150),
     "deepseek-v4.1-flash-1214": (75, 370),
     "qwen4-35b-uncensored": (85, 270),
     "glm-5.3-flash-uncensored": (200, 830),
+    "glm-5.4-uncensored": (2000, 3660),
     "kimi-k3.1-pro-uncensored": (2320, 4650),
     "kimi-k3.1-pro": (2320, 4650),
 }

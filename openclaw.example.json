@@ -19,7 +19,7 @@
             "reasoning": true,
             "cost": {
               "input": 0.075,
-              "output": 0.37,
+              "output": 0.15,
               "cacheRead": 0.075,
               "cacheWrite": 0.075
             },
@@ -88,6 +88,28 @@
               "output": 0.83,
               "cacheRead": 0.2,
               "cacheWrite": 0.2
+            },
+            "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "compat": {
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsUsageInStreaming": true,
+              "maxTokensField": "max_tokens"
+            }
+          },
+          {
+            "id": "glm-5.4-uncensored",
+            "name": "GLM 5.4 Uncensored",
+            "input": [
+              "text"
+            ],
+            "reasoning": true,
+            "cost": {
+              "input": 2.0,
+              "output": 3.66,
+              "cacheRead": 2.0,
+              "cacheWrite": 2.0
             },
             "contextWindow": 1048576,
             "maxTokens": 131072,
