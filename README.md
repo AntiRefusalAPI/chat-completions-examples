@@ -116,7 +116,7 @@ Preview and copy a configuration for free. Requests use unexpired trial credit f
 
 Choose a model for [OpenCode](https://antirefusal.com/en/client-config?client=opencode) or [Cline](https://antirefusal.com/en/client-config?client=cline). Check the resulting ID against the table above.
 
-We pause new registrations and top-ups when total top-ups across all accounts reach **$1,000**. Refunded amounts still count toward that total. You can keep using existing credit. Check availability before registering or adding credit.
+Registration and top-ups may pause during the paid pilot. You can keep using existing credit. Check availability before registering or adding credit.
 
 [Rates, limits and registration policy](https://antirefusal.com/en/pricing#limits)
 

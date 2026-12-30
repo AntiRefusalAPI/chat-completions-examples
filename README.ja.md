@@ -116,7 +116,7 @@ opencode --standalone run --title "API check" --model antirefusal/deepseek-v4.1-
 
 [OpenCode](https://antirefusal.com/client-config?client=opencode) または [Cline](https://antirefusal.com/client-config?client=cline) でモデルを選び、設定に入るIDを冒頭の表と照合してください。
 
-全利用者の累計入金が **$1,000** に達すると、新規登録とチャージを一時停止します。返金した分も累計に含めます。購入済みの残高は引き続き使えます。登録・チャージの前に受付状況をご確認ください。
+有料テスト中は、新規登録とチャージを一時停止する場合があります。購入済みの残高は引き続き使えます。登録・チャージの前に受付状況をご確認ください。
 
 [料金・利用制限と受付条件](https://antirefusal.com/pricing#limits)
 
